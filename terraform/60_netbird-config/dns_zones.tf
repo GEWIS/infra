@@ -101,3 +101,11 @@ resource "netbird_dns_record" "gewismgmt" {
   content = "gewismgmt.net.nb.gewis.nl"
   ttl     = 300
 }
+
+resource "netbird_dns_record" "s3-01" {
+  zone_id = netbird_dns_zone.gewis-zone.id
+  name    = "s3.net.gewis.nl"
+  type    = "A"
+  content = data.netbird_peer.peers[local.s3-01].ip
+  ttl     = 300
+}

@@ -51,7 +51,7 @@ locals {
     local.gewissecurity2,
     local.gewisvdesktop,
     local.gewisweb,
-    # local.s3-01
+    local.s3-01
   ])
 
   peer_ids = { for name, peer in data.netbird_peer.peers : name => peer.id }
