@@ -39,6 +39,12 @@ hostname, so records are CNAMEs onto the router, which owns the public address;
 Traefik's own address, `10.82.50.10`, is private and useless from outside. A new
 route that forgets the annotation gets no usable record.
 
+router02's public `:443` only answers from inside TU/e. A name that must be
+reachable from the internet targets `waf.gewis.nl` instead, the TU/e WAF, which
+relays to router02: authentik and the
+[container registry](../registry/exposure.md) do. See
+[router02](../talos/ingress.md#router02-forwards-public-443-here).
+
 Routes on Traefik's LAN-only `internal` entrypoint are the exception: their
 names must resolve to that entrypoint's LAN address, `10.82.50.16`. The
 address is not copied into the routes. Traefik's `traefik-internal` Service

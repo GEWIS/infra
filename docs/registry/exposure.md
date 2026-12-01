@@ -9,13 +9,13 @@ through public DNS.
 
 ```mermaid
 flowchart LR
-    gha[GitHub Actions, people, internet] -->|registry.gewis.nl| r02[router02] --> pub["Traefik websecure, 10.82.50.10"] -->|as sent| zot
+    gha[GitHub Actions, people, internet] -->|registry.gewis.nl| waf["TU/e WAF, waf.gewis.nl"] --> r02[router02] --> pub["Traefik websecure, 10.82.50.10"] -->|as sent| zot
     lan[Nodes, pods, LAN, NetBird] -->|registry.net.gewis.nl| int["Traefik internal entrypoint, 10.82.50.16"] -->|as lan-reader| zot
 ```
 
 | Name | Public DNS | Entrypoint | Route in `flux/50_apps/zot/ingressroute.yaml` | Serves |
 | --- | --- | --- | --- | --- |
-| `registry.gewis.nl` | CNAME onto router02 | `websecure`, `10.82.50.10` | `zot` | everything but `/zot/auth/apikey`; without an `Authorization` header the UI included, with one without sessions |
+| `registry.gewis.nl` | CNAME onto `waf.gewis.nl`, the TU/e WAF | `websecure`, `10.82.50.10` | `zot` | everything but `/zot/auth/apikey`; without an `Authorization` header the UI included, with one without sessions |
 | `registry.net.gewis.nl` | CNAME onto `internal.net.gewis.nl`, A `10.82.50.16` | `internal`, `10.82.50.16` | `zot-lan` | `GET` and `HEAD` under `/v2/`, as `lan-reader`, without sessions |
 
 The `internal` entrypoint and its LoadBalancer Service `traefik-internal` come
@@ -35,14 +35,18 @@ reach `.16`.
 Both names serve the same images. Workloads must use the LAN name: nodes have
 no registry credentials, and `registry.gewis.nl` refuses them.
 
-Both records come from external-dns' route source: `zot` targets router02 like
-every other public route, and `zot-lan` targets `internal.net.gewis.nl`
-like every internal one. That name's A record comes from the `traefik-internal`
-Service, see [DNS](../cluster/dns.md). The registry's LAN CNAME thus ends at
-a LAN address, as `kube.gewis.nl` does; only the LAN and NetBird peers with the
-`10.82.50.0/24` route reach it. The name is in the default certificate, see
-[Certificates](../cluster/certificates.md): the `*.gewis.nl` wildcard covers
-one label only.
+Both records come from external-dns' route source. `zot` targets `waf.gewis.nl`,
+as authentik's route does: router02's public `:443` does not answer from outside
+TU/e, and GitHub Actions push from outside. The WAF terminates TLS with its own
+`*.gewis.nl` certificate, passes the `Authorization` header and request bodies
+on, and connects to router02 with the same SNI; Traefik keeps its
+`X-Forwarded-For`, see [Client addresses](../cluster/traefik.md#client-addresses).
+`zot-lan` targets `internal.net.gewis.nl` like every internal route. That name's
+A record comes from the `traefik-internal` Service, see [DNS](../cluster/dns.md).
+The registry's LAN CNAME thus ends at a LAN address, as `kube.gewis.nl` does;
+only the LAN and NetBird peers with the `10.82.50.0/24` route reach it. The name
+is in the default certificate, see [Certificates](../cluster/certificates.md):
+the `*.gewis.nl` wildcard covers one label only.
 
 ## Clients
 
