@@ -21,11 +21,14 @@ metadata:
 spec:
   entryPoints:
     - websecure
+  # No rule matches /zot/auth/apikey: zot turns API keys on whenever openid is
+  # configured, so this is the only thing that stops them. See docs/registry/login.md.
   routes:
     - kind: Rule
       match: >-
         Host(`registry.gewis.nl`)
         && !HeaderRegexp(`Authorization`, `.*`)
+        && !PathPrefix(`/zot/auth/apikey`)
       services:
         - name: zot
           port: 5000
@@ -33,6 +36,7 @@ spec:
       match: >-
         Host(`registry.gewis.nl`)
         && HeaderRegexp(`Authorization`, `.*`)
+        && !PathPrefix(`/zot/auth/apikey`)
       middlewares:
         - name: zot-no-session
       services:

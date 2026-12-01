@@ -26,13 +26,25 @@ published path under it, see [The config](config.md).
 
 ## No API keys
 
-`apikey: false` turns zot's API keys off for everyone, admins included. zot
-checks a key only against its own `meta.db`, never against Keycloak, and gives
-it the groups its owner had at their last UI login. A person deleted from
+zot checks a key only against its own `meta.db`, never against Keycloak, and
+gives it the groups its owner had at their last UI login. A person deleted from
 Keycloak or removed from an app's group would keep those rights through any key
-they hold, until it expires, and only they could revoke it. With keys off, zot
-does not serve `/zot/auth/apikey` either. People manage tags in the UI; images
-are pushed by [GitHub Actions](publishing.md).
+they hold, until it expires, and only they could revoke it.
+
+zot cannot turn keys off here: whenever `openid` is configured it sets
+`apikey: true` after reading the config, whatever the file says. So both rules
+of the `zot` route exclude `/zot/auth/apikey`, where keys are created, listed and
+revoked, and those requests get the [fallback route's](../cluster/traefik.md)
+404, for everyone, admins included. With no key ever created, none can be used.
+People manage tags in the UI; images are pushed by
+[GitHub Actions](publishing.md).
+
+zot logs the config it actually runs with at startup; check the setting there,
+not in the file:
+
+```sh
+kubectl -n zot logs zot-0 | grep -m1 '"configuration settings"' | jq '.params.HTTP.Auth.APIKey'
+```
 
 ## Sessions
 
@@ -49,4 +61,5 @@ behind Traefik.
 
 The htpasswd file holds only `lan-reader`, see [LAN login](lan-login.md).
 People cannot log in with Docker clients: those follow the Bearer challenge, and
-the token exchange accepts only GitHub tokens.
+the token exchange accepts only GitHub tokens and API keys, which nobody can
+create, see [No API keys](#no-api-keys).

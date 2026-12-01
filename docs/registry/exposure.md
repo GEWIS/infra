@@ -1,7 +1,8 @@
 # Two names, one instance
 
 zot grants nothing anonymously: every request must come from a logged-in
-identity. The public name passes everything to zot, apart from the guards in
+identity. The public name passes everything to zot, apart from
+[API key management](login.md#no-api-keys) and the guards in
 [Sessions](sessions.md), and the LAN name logs every request in as the
 read-only user `lan-reader`, see [LAN login](lan-login.md). Both names resolve
 through public DNS.
@@ -14,7 +15,7 @@ flowchart LR
 
 | Name | Public DNS | Entrypoint | Route in `flux/50_apps/zot/ingressroute.yaml` | Serves |
 | --- | --- | --- | --- | --- |
-| `registry.gewis.nl` | CNAME onto router02 | `websecure`, `10.82.50.10` | `zot` | without an `Authorization` header: everything, the UI included; with one: everything, without sessions |
+| `registry.gewis.nl` | CNAME onto router02 | `websecure`, `10.82.50.10` | `zot` | everything but `/zot/auth/apikey`; without an `Authorization` header the UI included, with one without sessions |
 | `registry.net.gewis.nl` | CNAME onto `internal.net.gewis.nl`, A `10.82.50.16` | `internal`, `10.82.50.16` | `zot-lan` | `GET` and `HEAD` under `/v2/`, as `lan-reader`, without sessions |
 
 The `internal` entrypoint and its LoadBalancer Service `traefik-internal` come
