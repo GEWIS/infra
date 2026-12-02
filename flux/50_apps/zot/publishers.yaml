@@ -36,6 +36,11 @@ data:
         paths:
           - parelpracht/client
           - parelpracht/server
+      - repository: gewis/parelpracht
+        workflow: staging-image.yaml
+        paths:
+          - parelpracht/client
+          - parelpracht/server
       - repository: gewis/pdf-compiler
         workflow: semantic-release.yaml
         paths:
@@ -52,7 +57,6 @@ data:
         workflow: release.yml
         paths:
           - pwned-passwords/api
-          - pwned-passwords/redis
       - repository: gewis/radix
         workflow: docker-build.yml
         paths:
@@ -67,14 +71,21 @@ data:
         paths:
           - sudosos/backend
           - sudosos/dashboard
-          - sudosos/docs
           - sudosos/point-of-sale
       - repository: gewis/sudosos
         workflow: frontend-docker.yml
         paths:
           - sudosos/dashboard
           - sudosos/point-of-sale
+      - repository: gewis/sudosos
+        workflow: backend-docker.yml
+        paths:
+          - sudosos/backend
+      - repository: gewis/sudosos
+        workflow: docs.yml
+        paths:
+          - sudosos/docs
       - repository: gewis/supremumweb
-        workflow: release.yml
+        workflow: docker-publish.yml
         paths:
           - supremumweb
