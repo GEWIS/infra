@@ -5,7 +5,8 @@ locals {
   # Every bucket is copied off-site to Scaleway by seaweedfs-backup on s3-01 unless
   # it sets no_backup = true, which becomes the bucket tag no_backup=true that the
   # host reads. See docs/seaweedfs-backup/. Observability data rebuilds by
-  # accrual and zot's images are pushed again from CI, so both opt out.
+  # accrual, and zot's images and the niks3 Nix cache are pushed again from CI,
+  # so they opt out.
   #
   # backup_class picks the Scaleway storage class of a bucket's copy (STANDARD or
   # GLACIER; unset is STANDARD) and becomes the tag backup_class.
@@ -26,6 +27,7 @@ locals {
     nextcloud  = { namespace = "nextcloud-prod", backup_class = "GLACIER", backup_encrypt = true }
     mattermost = { namespace = "mattermost-prod", backup_encrypt = true }
     zot        = { namespace = "zot", no_backup = true }
+    niks3      = { namespace = "niks3", no_backup = true }
   }
 
   # The one place each default lives; the tags and the output read these.

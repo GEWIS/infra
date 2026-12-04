@@ -57,3 +57,9 @@ OpenBao never returns `oidc_client_secret` when the config is read, so the
 the secret as changed. It also sets `disable_delete`, because the config endpoint
 cannot be deleted; destroying the method means removing the mount in
 `40_openbao-config`.
+
+## Transit signs the Nix cache
+
+`40_openbao-config` mounts `transit`; `50_niks3-signing` creates its one key,
+`niks3`, which signs every narinfo of the [Nix cache](niks3.md) without leaving
+OpenBao.

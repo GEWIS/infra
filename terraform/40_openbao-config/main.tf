@@ -18,3 +18,9 @@ resource "vault_mount" "ssh" {
   type        = "ssh"
   description = "SSH user certificate authority, configured by 50_ssh-certificates."
 }
+
+resource "vault_mount" "transit" {
+  path        = "transit"
+  type        = "transit"
+  description = "Signing keys that never leave OpenBao, configured by 50_niks3-signing."
+}

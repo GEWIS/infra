@@ -55,6 +55,7 @@ terraform/40_databases/           OpenTofu root: Postgres roles, MariaDB users +
 terraform/40_seaweedfs-buckets/   OpenTofu root: SeaweedFS buckets + their credentials in OpenBao
 terraform/50_authentik-config/    OpenTofu root: authentik's AD source, providers and applications
 terraform/50_ssh-certificates/    OpenTofu root: OpenBao SSH CA, signing role and policy
+terraform/50_niks3-signing/       OpenTofu root: OpenBao transit key that signs cache.gewis.nl
 terraform/60_grafana-config/      OpenTofu root: Grafana organizations and datasources
 flux/clusters/gewis-prod/  one Flux Kustomization per layer, entrypoint of the GitOps tree
 flux/10_sealed-secrets/    Flux layer: sealed-secrets controller
@@ -62,7 +63,7 @@ flux/20_controllers/       Flux layer: operators (cert-manager, Traefik, longhor
 flux/30_config/            Flux layer: cluster-wide objects of those operators
 flux/30_openbao/           Flux layer: OpenBao
 flux/40_services/          Flux layer: resolver, node exporter, Postgres, MariaDB
-flux/50_apps/              Flux layer: authentik, LGTM stack, UI routes
+flux/50_apps/              Flux layer: authentik, LGTM stack, niks3 Nix cache, UI routes
 docs/                  per-host and cluster operational detail
 ```
 
