@@ -97,14 +97,14 @@ plugin:
     Secret: urn:k8s:secret:oidc-secret:pluginSecret
 ```
 
-Apps deployed from `k8s-apps` apply these objects as `app-deployer`. That Role
-needs `secretstores` and `externalsecrets` in `external-secrets.io`. The webhost
+Apps deployed from `k8s-apps` apply these objects under the `app-deployer` Role
+(see [app namespaces](../cluster/app-namespaces.md)), which allows `secretstores` and `externalsecrets` in `external-secrets.io`. The webhost
 chart still renders an empty `oidc-secret` with a reflector annotation, and that
 has to become the objects above, with `clientId` and `validAudience` both set to
 the release's client. The chart's default for both is `traefik-auth`, which
 fails every login against a per-app client.
 
 `webhost_prod_hosts` in `locals.tf` copies the domains and `adminDomain`s from
-`k8s-apps/webhost/prod/release.yaml`. A new one needs a line there and a
+`k8s-apps/CBC/webhost/prod/release.yaml`. A new one needs a line there and a
 `tofu apply`, or its `/admin` login fails with Keycloak's "Invalid redirect
 uri".

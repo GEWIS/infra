@@ -1,0 +1,70 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: app-ingress-hosts
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        gewis.nl/app-namespace: "true"
+    resourceRules:
+      - apiGroups: ["traefik.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["ingressroutes"]
+      - apiGroups: ["networking.k8s.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["ingresses"]
+      - apiGroups: [""]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["services"]
+  variables:
+    - name: allowedHosts
+      expression: >-
+        namespaceObject.metadata.?annotations[?'gewis.nl/ingress-hosts'].orValue('').split(',').filter(h, h != '')
+    - name: anyHost
+      expression: variables.allowedHosts == ['*']
+    - name: hostCalls
+      expression: >-
+        request.resource.resource == 'ingressroutes'
+          ? object.spec.routes.map(r, r.match.findAll(r'Host\(`[^`]+`\)'))
+          : []
+  validations:
+    - expression: >-
+        !object.metadata.?annotations.orValue({}).exists(k,
+          k.startsWith('external-dns.alpha.kubernetes.io/') && k.contains('hostname'))
+      message: external-dns hostname annotations are not allowed in app namespaces
+    - expression: >-
+        request.resource.resource != 'ingressroutes' || variables.anyHost ||
+        object.spec.routes.all(r,
+          r.match.find(r'!|HostRegexp') == '' &&
+          (!r.match.contains('||') ||
+            r.match.matches(r'^Host\(`[^`]+`\)\s*&&\s*\((?:[^()]|\([^()]*\))*\)$')))
+      message: >-
+        an IngressRoute match must be Host(`...`) joined with &&, or Host(`...`) && (...);
+        negation and HostRegexp are not allowed
+    - expression: >-
+        variables.anyHost || variables.hostCalls.all(calls,
+          calls.size() > 0 &&
+          calls.all(c, c.substring(6, c.size() - 2) in variables.allowedHosts))
+      messageExpression: >-
+        'every IngressRoute route needs a Host(`...`) from the namespace annotation gewis.nl/ingress-hosts: '
+        + namespaceObject.metadata.?annotations[?'gewis.nl/ingress-hosts'].orValue('(none)')
+    - expression: >-
+        request.resource.resource != 'ingresses' || variables.anyHost ||
+        (!has(object.spec.defaultBackend) && has(object.spec.rules) &&
+          object.spec.rules.all(rule, has(rule.host) && rule.host in variables.allowedHosts))
+      messageExpression: >-
+        'every Ingress rule needs a host from the namespace annotation gewis.nl/ingress-hosts, and no defaultBackend: '
+        + namespaceObject.metadata.?annotations[?'gewis.nl/ingress-hosts'].orValue('(none)')
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: app-ingress-hosts
+spec:
+  policyName: app-ingress-hosts
+  validationActions: ["Deny"]
