@@ -3,7 +3,6 @@ locals {
     authentik  = { namespace = "authentik" }
     grafana    = { namespace = "observability" }
     netbird    = { namespace = "netbird" }
-    loom       = { namespace = "loom" }
     nextcloud  = { namespace = "nextcloud-prod" }
     mattermost = { namespace = "mattermost-prod" }
     niks3      = { namespace = "niks3" }

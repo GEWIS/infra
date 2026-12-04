@@ -24,7 +24,6 @@ postgres_databases = {
   authentik = { namespace = "authentik" }
   grafana   = { namespace = "observability" }
   netbird   = { namespace = "netbird" }
-  loom      = { namespace = "loom" }
 }
 ```
 
@@ -128,8 +127,17 @@ the two alternatives are worse:
 The cost is one vestigial `provisioner` database that nothing uses — `initdb`
 insists on creating one.
 
-From Postgres 16 onward the creator of a role holds `ADMIN OPTION` on it, so
-`provisioner` can hand each database to the role it just made.
+Creating a database for a new role works as `provisioner`, but removing one
+does not. Dropping a database makes the provider first `GRANT <role> TO
+provisioner`, and that fails with *"permission denied to grant role"*:
+`pg_auth_members` holds no admin grant from `provisioner` on any app role here,
+even on roles it created. Grant it from the superuser socket in the primary pod,
+then apply again:
+
+```sh
+kubectl -n postgres exec <primary-pod> -c postgres -- \
+  psql -c 'GRANT <role> TO provisioner WITH ADMIN OPTION;'
+```
 
 ## Roles that predate this root
 
