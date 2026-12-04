@@ -3,8 +3,8 @@
 zot trusts GitHub's OIDC issuer, `https://token.actions.githubusercontent.com`,
 for the audience `https://registry.gewis.nl`. No registry secret is stored in
 GitHub: a job with `id-token: write` requests a token for that audience and
-uses it as the password of `docker login registry.gewis.nl`, with any username.
-Every token must pass these checks before zot accepts it at all:
+hands it to zot's token endpoint, with any username. Every token must pass these
+checks before zot accepts it at all:
 
 | Check | Effect |
 | --- | --- |
@@ -15,6 +15,22 @@ Every token must pass these checks before zot accepts it at all:
 | group `github-develop` when `ref` is `refs/heads/develop` | limits the push to the `develop` tag, see below |
 
 A token that passes can read every image, like any logged-in identity.
+
+## How a job hands over the token
+
+Not with `docker login`: it sends the token as a Basic password, and the TU/e
+WAF in front of `registry.gewis.nl` blocks Basic credentials longer than about
+150 characters with `500` "Web Page Blocked"; a GitHub token is over 1000.
+GEWIS/actions' `docker-release-trusted.yml` writes the token into
+`~/.docker/config.json` instead, which BuildKit posts to
+`/zot/auth/token` as a form; a Bearer header passes the WAF too.
+
+zot hands the GitHub token back as its registry token, so it expires with it,
+after about five minutes. A push through the WAF can take longer: BuildKit then
+asks for a new token, zot refuses the expired one with `401`, and BuildKit falls
+back to the Basic `GET` the WAF blocks. The workflow stores a fresh token and
+retries the push, up to three attempts; blobs that arrived stay, so each attempt
+uploads only the rest.
 
 ## Who may push where
 
