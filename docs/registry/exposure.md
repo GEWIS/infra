@@ -48,6 +48,13 @@ only the LAN and NetBird peers with the `10.82.50.0/24` route reach it. The name
 is in the default certificate, see [Certificates](../cluster/certificates.md):
 the `*.gewis.nl` wildcard covers one label only.
 
+Neither path caps how long a request may take. Traefik's entrypoints set
+`readTimeout: 0`, see [Ingress](../cluster/traefik.md), and zot sets
+`http.readTimeout` and `http.writeTimeout` to `0s` in
+`flux/50_apps/zot/config.yaml`. zot's own default is 60 s each, which
+cut off a 211 MB layer pushed through the WAF with `502 Bad Gateway`; a LAN
+pull at a few MB/s hits the same cap on a large layer.
+
 ## Clients
 
 Both entrypoints serve the default Let's Encrypt certificate, so containerd

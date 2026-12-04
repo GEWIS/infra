@@ -53,6 +53,10 @@ spec:
         address: 0.0.0.0
         port: "5000"
         externalUrl: https://registry.gewis.nl
+        # zot otherwise caps reading a request and writing a response at 60 s each,
+        # which cuts off large layer pushes through the WAF and large LAN pulls.
+        readTimeout: 0s
+        writeTimeout: 0s
         auth:
           htpasswd:
             path: /secrets/htpasswd/htpasswd
