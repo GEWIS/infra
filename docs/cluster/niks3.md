@@ -37,13 +37,21 @@ narinfos itself and answers NAR requests with a `307` to a presigned
 `s3-public.gewis.nl` URL that is valid for 15 minutes, so NAR bytes go straight from
 SeaweedFS to the client.
 
-The public key is `flux/50_apps/niks3/signing/public-key`. pcgewisinfo reads it
-into `trusted-public-keys`; the GitHub action fetches it from
-`/api/cache-config`.
+The public key is `flux/50_apps/niks3/signing/public-key`. No host trusts it
+yet; pushers fetch it from `/api/cache-config`.
 
 ## Pushing
 
-Only GitHub Actions pushes, through
+**Nothing pushes yet.** GitHub-hosted runners reach niks3 and upload NARs through
+the WAF, but the WAF blocks the `.ls` listings and build logs every push also
+uploads (FortiWeb attack ID 20000021), so no push completes and no narinfo is
+written. niks3 cannot skip those objects. Pushes are meant to come from
+self-hosted runners inside the cluster instead, once the
+[cluster resolver](resolver.md) answers `cache.gewis.nl` and
+`s3-public.gewis.nl` with Traefik's address so they bypass the WAF; GEPRINT
+keeps pushing to Cachix until then.
+
+The server side is in place: pushes come through
 [`Mic92/niks3-action`](https://github.com/Mic92/niks3-action) and GitHub's OIDC
 tokens; no push secret exists anywhere. The `github` provider in the
 HelmRelease accepts a token only when all of these match:
@@ -58,8 +66,8 @@ and grants only the `write` scope. `event_name` keeps out `pull_request_target`
 runs, which carry the base branch's `ref`. A repository that may push is added to
 that list and nowhere else; its workflow only names the server URL.
 
-Push rights are root on every host that trusts the key, pcgewisinfo first among
-them: a signed narinfo is installed without further checks.
+Push rights are root on every host that trusts the key: a signed narinfo is
+installed without further checks.
 
 Clients upload NARs directly to `s3-public.gewis.nl` with presigned URLs; niks3 itself
 only hands out the URLs and writes the narinfos.
