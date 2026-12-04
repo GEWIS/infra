@@ -8,7 +8,7 @@ Postgres database `niks3`, which is what its garbage collection works from.
 ```mermaid
 flowchart LR
   gha[GitHub Actions] -->|OIDC, request upload| niks3[niks3]
-  gha -->|presigned PUT| s3[s3.gewis.nl, bucket niks3]
+  gha -->|presigned PUT| s3[s3-public.gewis.nl, bucket niks3]
   niks3 --> pg[(Postgres niks3)]
   niks3 -->|sign narinfo| bao[OpenBao transit/niks3]
   nix[Nix clients] -->|narinfo| niks3
@@ -22,12 +22,19 @@ flowchart LR
 | `transit` mount | `terraform/40_openbao-config` |
 | Signing key, token role, policies, the public key files | `terraform/50_niks3-signing` |
 | Chart, secrets, route | `flux/50_apps/niks3/` |
+| `s3-public.gewis.nl` route | `flux/40_services/s3/ingressroute.yaml` |
+
+Both `cache.gewis.nl` and `s3-public.gewis.nl` target the TU/e WAF
+(`waf.gewis.nl`), not router02, because GitHub's runners and off-campus clients
+must reach them; see [router02](../talos/ingress.md#router02-forwards-public-443-here).
+niks3 itself talks to S3 at `s3.gewis.nl`; `s3.publicURL` makes it put the WAF
+name in the presigned URLs it hands out.
 
 ## Reading
 
 Anyone can read. The bucket is private, so niks3 runs its read proxy: it serves
 narinfos itself and answers NAR requests with a `307` to a presigned
-`s3.gewis.nl` URL that is valid for 15 minutes, so NAR bytes go straight from
+`s3-public.gewis.nl` URL that is valid for 15 minutes, so NAR bytes go straight from
 SeaweedFS to the client.
 
 The public key is `flux/50_apps/niks3/signing/public-key`. pcgewisinfo reads it
@@ -54,7 +61,7 @@ that list and nowhere else; its workflow only names the server URL.
 Push rights are root on every host that trusts the key, pcgewisinfo first among
 them: a signed narinfo is installed without further checks.
 
-Clients upload NARs directly to `s3.gewis.nl` with presigned URLs; niks3 itself
+Clients upload NARs directly to `s3-public.gewis.nl` with presigned URLs; niks3 itself
 only hands out the URLs and writes the narinfos.
 
 ## Signing

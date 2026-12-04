@@ -15,3 +15,21 @@ spec:
         - name: s3-01
           port: 8333
   tls: {}
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: s3-public
+  namespace: s3
+  annotations:
+    external-dns.alpha.kubernetes.io/target: waf.gewis.nl
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`s3-public.gewis.nl`) && !(Method(`POST`) && Path(`/`))
+      services:
+        - name: s3-01
+          port: 8333
+  tls: {}

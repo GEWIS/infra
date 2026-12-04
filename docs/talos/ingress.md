@@ -36,7 +36,7 @@ and `externalTrafficPolicy: Local` keeps it into Traefik.
 | Hostname | Reaches router02 |
 | --- | --- |
 | most names, e.g. `openbao`, `nb`, `docker`, `phpmyadmin` `.gewis.nl` | directly (CNAME `router02.net.gewis.nl`), from inside TU/e only |
-| `gewis.nl`, `authentik`, `registry`, `grafana`, `wiki`, `docker-registry` and others | through the TU/e WAF (`waf.gewis.nl`), which terminates TLS with its own certificate and connects on to router02 with the same SNI; reachable from anywhere |
+| `gewis.nl`, `authentik`, `registry`, `grafana`, `wiki`, `docker-registry`, `cache`, `s3-public` and others | through the TU/e WAF (`waf.gewis.nl`), which terminates TLS with its own certificate and connects on to router02 with the same SNI; reachable from anywhere |
 
 router02's public address, `131.155.74.68`, does not accept connections on
 `:443` from outside TU/e: probes from several countries time out, while

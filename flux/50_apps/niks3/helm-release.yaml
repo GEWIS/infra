@@ -46,6 +46,7 @@ spec:
     s3:
       bucketLookup: path
       existingSecret: niks3-s3
+      publicURL: https://s3-public.gewis.nl
     auth:
       existingSecret: niks3-token
       oidcProviders:
