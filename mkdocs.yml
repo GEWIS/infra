@@ -63,6 +63,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Repository: repo.md
   - Service PCs:
       - Overview: service-pc/index.md
       - Options: service-pc/options.md
@@ -70,8 +71,6 @@ nav:
       - NFC reader: service-pc/nfc.md
       - Remote access: service-pc/remote.md
       - Installing: service-pc/install.md
-  - NVIDIA driver: nvidia.md
-  - Zabbix agent: zabbix-agent.md
   - Hosts:
       - pcgewisa:
           - Overview: pcgewisa/index.md
@@ -83,14 +82,6 @@ nav:
           - Overview: pcgewisd/index.md
       - pcgewisinfo:
           - Overview: pcgewisinfo/index.md
-          - Updates: pcgewisinfo/updates.md
-          - Accounts: pcgewisinfo/accounts.md
-          - Network: pcgewisinfo/network.md
-          - Printing: pcgewisinfo/printing.md
-          - NetBird: pcgewisinfo/netbird.md
-          - Disk and persistence: pcgewisinfo/disk.md
-          - Secrets: pcgewisinfo/secrets.md
-          - Fonts: pcgewisinfo/fonts.md
       - s3-01:
           - Overview: s3-01/index.md
           - Architecture: s3-01/architecture.md
@@ -102,21 +93,22 @@ nav:
           - Disks: s3-01/disks.md
           - SeaweedFS: s3-01/seaweedfs.md
           - Gotchas: s3-01/gotchas.md
-      - talos:
-          - Overview: talos/index.md
-          - Architecture: talos/architecture.md
-          - Template: talos/template.md
-          - Prerequisites: talos/prerequisites.md
-          - Applying: talos/applying.md
-          - Secrets: talos/secrets.md
-          - CNI: talos/cni.md
-          - Ingress: talos/ingress.md
-          - Hostnames: talos/hostnames.md
-          - Networking: talos/networking.md
-          - Placement: talos/placement.md
-          - Memory: talos/memory.md
-          - Kubelet reservations: talos/kubelet-reservations.md
-          - Follow-ups: talos/follow-ups.md
+  - Host add-ons:
+      - NVIDIA driver: nvidia.md
+      - Zabbix agent: zabbix-agent.md
+  - Talos cluster:
+      - Overview: talos/index.md
+      - Prerequisites: talos/prerequisites.md
+      - Template: talos/template.md
+      - Applying: talos/applying.md
+      - Secrets: talos/secrets.md
+      - CNI: talos/cni.md
+      - Ingress: talos/ingress.md
+      - Hostnames: talos/hostnames.md
+      - Networking: talos/networking.md
+      - Placement: talos/placement.md
+      - Memory: talos/memory.md
+      - Kubelet reservations: talos/kubelet-reservations.md
   - Cluster:
       - Overview: cluster/index.md
       - Flux Operator: cluster/flux-operator.md
@@ -136,17 +128,12 @@ nav:
       - External proxy: cluster/external-proxy.md
       - S3 (s3.gewis.nl): cluster/s3.md
       - Nix cache (cache.gewis.nl): cluster/niks3.md
-      - Failure notes: cluster/failures.md
   - Databases:
       - Overview: databases/index.md
       - Postgres: databases/postgres.md
       - MariaDB: databases/mariadb.md
-      - Replication model: databases/replication.md
-      - The stack: databases/stack.md
       - Backups: databases/backups.md
-      - Tradeoff: databases/tradeoff.md
       - Longhorn: databases/longhorn.md
-      - Test versus production: databases/test-vs-prod.md
   - Authentik:
       - Overview: authentik/index.md
       - Deployment: authentik/deployment.md
@@ -178,7 +165,6 @@ nav:
       - Collection: observability/collection.md
       - Hubble: observability/hubble.md
       - Unfinished work: observability/unfinished.md
-      - Pod Security: observability/pod-security.md
       - The one secret: observability/secret.md
       - Applying: observability/applying.md
       - Verifying: observability/verifying.md

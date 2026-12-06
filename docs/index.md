@@ -31,5 +31,5 @@ What the five service PCs share, and how to install another, is
 | [seaweedfs-backup](seaweedfs-backup/index.md) | The daily off-site copy of the SeaweedFS buckets to Scaleway |
 | [ssh-certificates](ssh-certificates/index.md) | OpenBao as the CA for short-lived SSH user certificates |
 
-The repository itself, its layout, and how to work on it are in the
-[README](https://github.com/GEWIS/infra#readme).
+The repository itself — its layout, its shared modules, and how to work on it —
+is [The repository](repo.md).
