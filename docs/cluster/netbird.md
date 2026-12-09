@@ -31,15 +31,22 @@ to the reverse proxy on `:8443`, sending SNI `print.gewis.nl` (ServersTransport
 `print`). The proxy serves the `*.gewis.nl` certificate `netbird-reverse-proxy-tls`
 and forwards to GEPRINT over the mesh. The NetBird service for `print.gewis.nl` has
 **no authentication** configured in the dashboard; Keycloak in Traefik is the only
-login. The CiliumNetworkPolicy `reverse-proxy` therefore lets only Traefik reach
-`:8443`, so no other pod can get past Keycloak by connecting to the proxy directly.
-Probes on `:8080` and WireGuard over UDP stay open.
+login. The CiliumNetworkPolicy `reverse-proxy` therefore lets only Traefik and the
+Nextcloud pods in `nextcloud-test` reach `:8443`, so no other pod can get past
+Keycloak by connecting to the proxy directly. Probes on `:8080` and WireGuard over
+UDP stay open.
 
 NetBird also gives its peers private DNS records for the proxy's services, so a mesh
 peer resolves `print.gewis.nl` to the proxy's NetBird address and reaches it over
 WireGuard, past Traefik and Keycloak. The service in the dashboard therefore has
-**Allowed CIDRs** set to the pod range `10.244.0.0/16`: Traefik connects from there,
-mesh peers do not and are refused.
+**Allowed CIDRs** set to the pod range `10.244.0.0/16`: Traefik and Nextcloud connect
+from there, mesh peers do not and are refused.
+
+Nextcloud is the deliberate exception: its `geprint` app pushes print jobs
+server-to-server. Its pod maps `print.gewis.nl` to the Service `print-internal`
+(fixed `10.96.0.80`, port 443 → 8443) with `hostAliases`, so it gets the same
+certificate without Traefik or Keycloak. Only the network policy guards that path;
+see [Printing from Nextcloud](../pcgewisinfo/index.md#printing-from-nextcloud).
 
 GEPRINT has no authentication of its own. Anyone who can reach `pcgewisinfo:8080`
 over the mesh some other way can print without logging in, so the NetBird policy

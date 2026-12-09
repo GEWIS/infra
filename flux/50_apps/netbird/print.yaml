@@ -2,8 +2,10 @@
 # pcgewisinfo:8080 over the mesh. There is no IP allowlist: the name points at router02,
 # which does not accept :443 from outside TU/e (docs/talos/ingress.md), so only campus
 # clients get here. The NetBird service for print.gewis.nl has no authentication of its
-# own: the CiliumNetworkPolicy below keeps every pod except Traefik away from the proxy,
-# and the service's Allowed CIDRs (the pod range) keep mesh peers out.
+# own: the CiliumNetworkPolicy below keeps every pod except Traefik and Nextcloud away from
+# the proxy, and the service's Allowed CIDRs (the pod range) keep mesh peers out. Nextcloud
+# skips this route on purpose: it pushes print jobs server-to-server through
+# print-internal, and GEPRINT has no authentication of its own.
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -88,6 +90,22 @@ spec:
           serversTransport: print
   tls: {}
 ---
+# Fixed address for Nextcloud's hostAliases (print.gewis.nl → here) in cbc-deployments.
+# 10.96.0.0/24 is the static band of the service range, which dynamic allocation avoids.
+apiVersion: v1
+kind: Service
+metadata:
+  name: print-internal
+  namespace: netbird
+spec:
+  clusterIP: 10.96.0.80
+  selector:
+    app: netbird-reverse-proxy
+  ports:
+    - name: https
+      port: 443
+      targetPort: 8443
+---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -102,6 +120,16 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: traefik
             app.kubernetes.io/name: traefik
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP
+    # The Nextcloud geprint app pushes jobs straight to GEPRINT; only nextcloud-test has
+    # it enabled (cbc-deployments).
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: nextcloud-test
+            io.kompose.service: nextcloud
       toPorts:
         - ports:
             - port: "8443"
