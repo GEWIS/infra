@@ -58,6 +58,11 @@ interface**, so it is reachable from the mesh and not from the booth LAN or the
 uplink. The interface name is read from the NetBird client rather than written
 out, so it cannot drift.
 
+Users reach it as `print.gewis.nl`, from the TU/e campus only and after a
+Keycloak login; see [NetBird](../cluster/netbird.md). It accepts PDFs, images (PNG,
+JPEG, GIF, BMP, TIFF, WEBP) and plain text. GEPRINT has no authentication of its
+own; the login and the network around it decide who can print.
+
 ## Fonts
 
 `corefonts` and `vista-fonts` are unfree and allow-listed individually, on top

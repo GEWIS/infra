@@ -21,10 +21,32 @@ external-dns and is not owned by it.
 STUN is UDP 3478 on its own LoadBalancer IP, **`10.82.50.14`**. router02 forwards
 public UDP 3478 there.
 
-`print.gewis.nl` is an `IngressRouteTCP` with TLS passthrough to the reverse proxy
-on `:8443`, which terminates TLS itself with the `*.gewis.nl` certificate
-`netbird-reverse-proxy-tls` and does its own SSO. Every exposed host must be its
-own `HostSNI` match; a wildcard SNI would capture every other `*.gewis.nl` route.
+`print.gewis.nl` is a normal `IngressRoute` in `print.yaml`. Traefik terminates TLS
+and logs the user in with Keycloak (client `print`, Middleware `print-oidc`). There
+is no IP allowlist: the name is a CNAME to router02, which does not accept `:443`
+from outside TU/e (see [Ingress](../talos/ingress.md#router02-forwards-public-443-here)),
+so only campus clients get this far. Never put `print.gewis.nl` behind the TU/e WAF,
+which would make it reachable from anywhere. Traefik then opens a new TLS connection
+to the reverse proxy on `:8443`, sending SNI `print.gewis.nl` (ServersTransport
+`print`). The proxy serves the `*.gewis.nl` certificate `netbird-reverse-proxy-tls`
+and forwards to GEPRINT over the mesh. The NetBird service for `print.gewis.nl` has
+**no authentication** configured in the dashboard; Keycloak in Traefik is the only
+login. The CiliumNetworkPolicy `reverse-proxy` therefore lets only Traefik reach
+`:8443`, so no other pod can get past Keycloak by connecting to the proxy directly.
+Probes on `:8080` and WireGuard over UDP stay open.
+
+NetBird also gives its peers private DNS records for the proxy's services, so a mesh
+peer resolves `print.gewis.nl` to the proxy's NetBird address and reaches it over
+WireGuard, past Traefik and Keycloak. The service in the dashboard therefore has
+**Allowed CIDRs** set to the pod range `10.244.0.0/16`: Traefik connects from there,
+mesh peers do not and are refused.
+
+GEPRINT has no authentication of its own. Anyone who can reach `pcgewisinfo:8080`
+over the mesh some other way can print without logging in, so the NetBird policy
+to that port must admit only the reverse proxy.
+
+A new service behind the proxy needs its own `IngressRoute` the same way. A
+wildcard route would capture every other `*.gewis.nl` host.
 
 ## State
 

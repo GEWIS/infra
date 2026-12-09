@@ -1,0 +1,123 @@
+# print.gewis.nl: Keycloak, then the NetBird reverse proxy, which reaches GEPRINT on
+# pcgewisinfo:8080 over the mesh. There is no IP allowlist: the name points at router02,
+# which does not accept :443 from outside TU/e (docs/talos/ingress.md), so only campus
+# clients get here. The NetBird service for print.gewis.nl has no authentication of its
+# own: the CiliumNetworkPolicy below keeps every pod except Traefik away from the proxy,
+# and the service's Allowed CIDRs (the pod range) keep mesh peers out.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: keycloak
+  namespace: netbird
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: keycloak
+  namespace: netbird
+spec:
+  provider:
+    vault:
+      server: http://openbao-active.openbao.svc:8200
+      path: keycloak
+      version: v2
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: keycloak-netbird
+          serviceAccountRef:
+            name: keycloak
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: oidc-secret
+  namespace: netbird
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: keycloak
+    kind: SecretStore
+  target:
+    name: oidc-secret
+  dataFrom:
+    - extract:
+        key: netbird/print
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: print-oidc
+  namespace: netbird
+spec:
+  plugin:
+    traefik-oidc-auth:
+      Provider:
+        Url: https://auth.gewis.nl/realms/GEWISWG
+        ClientId: print
+        ValidAudience: print
+        ClientSecret: urn:k8s:secret:oidc-secret:providerClientSecret
+      Secret: urn:k8s:secret:oidc-secret:pluginSecret
+---
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: print
+  namespace: netbird
+spec:
+  # The proxy picks the NetBird service by SNI and serves the *.gewis.nl certificate.
+  serverName: print.gewis.nl
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: print
+  namespace: netbird
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`print.gewis.nl`)
+      kind: Rule
+      middlewares:
+        - name: print-oidc
+      services:
+        - name: netbird-reverse-proxy
+          port: 8443
+          scheme: https
+          serversTransport: print
+  tls: {}
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: reverse-proxy
+  namespace: netbird
+spec:
+  endpointSelector:
+    matchLabels:
+      app: netbird-reverse-proxy
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/name: traefik
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP
+    # kubelet probes
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    # WireGuard from mesh peers that connect directly instead of through the relay.
+    - fromEntities:
+        - all
+      toPorts:
+        - ports:
+            - port: "1"
+              endPort: 65535
+              protocol: UDP
