@@ -67,6 +67,10 @@ locals {
       namespace     = "clio-prod"
       redirect_uris = ["https://clio.gewis.nl/oidc/callback"]
     }
+    music-prod = {
+      namespace     = "music-prod"
+      redirect_uris = ["https://music.gewis.nl/oidc/callback"]
+    }
     webhost-prod = {
       namespace     = "webhost-prod"
       redirect_uris = [for host in local.webhost_prod_hosts : "https://${host}/admin/oidc/callback"]
