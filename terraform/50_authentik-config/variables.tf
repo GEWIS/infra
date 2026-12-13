@@ -7,7 +7,7 @@ variable "state_passphrase" {
 variable "authentik_url" {
   description = "authentik base URL. It is part of every OIDC issuer authentik hands out."
   type        = string
-  default     = "https://authentik.gewis.nl"
+  default     = "https://sso.gewis.nl"
 }
 
 variable "kubeconfig_path" {
@@ -30,12 +30,6 @@ variable "bao_role" {
 
 variable "bao_jwt" {
   description = "Kubernetes ServiceAccount token used to authenticate against OpenBao. Generate with: kubectl -n openbao create token openbao-admin."
-  type        = string
-  sensitive   = true
-}
-
-variable "ad_bind_password" {
-  description = "Password for the Active Directory bind account. Exported from secrets/authentik.yaml by .envrc; never set it by hand."
   type        = string
   sensitive   = true
 }
