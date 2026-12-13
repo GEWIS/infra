@@ -69,7 +69,6 @@ spec:
         http:
           middlewares:
             - traefik-real-ip@kubernetescrd
-            - traefik-error-pages@kubernetescrd
         forwardedHeaders:
           trustedIPs:
             - 131.155.10.134

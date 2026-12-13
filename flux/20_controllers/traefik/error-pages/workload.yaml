@@ -52,11 +52,11 @@ spec:
               containerPort: 8080
           readinessProbe:
             httpGet:
-              path: /400.html
+              path: /healthz
               port: http
           livenessProbe:
             httpGet:
-              path: /400.html
+              path: /healthz
               port: http
           resources:
             requests:
