@@ -36,19 +36,16 @@ bao login -method=oidc
 
 or **OIDC** on the UI's login screen. The method is split over two roots:
 `40_openbao-config` mounts the bare `auth/oidc`, and `50_authentik-config`
-(`openbao.tf`) creates the `openbao` client in [authentik](../authentik/index.md),
+creates the `openbao` client in [authentik](../auth/applications.md#openbao-login),
 writes `auth/oidc/config` with its issuer and secret, and owns the roles. The mount has
 no dependencies; its configuration needs the client, so it lives where the client is.
 
-The single role, `authentik`, only accepts members of
-`CBC - Application Hosting Team (ADM)`, through `bound_claims` on the `groups` claim.
-That claim is built from `memberOfFlattened`, so nested membership counts — see
-[the groups claim](../authentik/configuration.md#the-groups-claim-comes-from-the-directory-not-from-authentiks-groups).
-authentik enforces the same group first: an expression policy bound to the `openbao`
-application checks that attribute, so anyone else is refused at authentik and does
-not see the app on their dashboard. A plain group binding would not do, because
-authentik's own groups only hold direct members. Both checks read
-`openbao_login_group` in `locals.tf`. Besides `default`, the role grants only
+The single role, `authentik`, only accepts members of `access-openbao-login`, through
+`bound_claims` on the `entitlements` claim, which lists the user's
+[access groups](../auth/groups.md).
+authentik enforces the same membership first: a group binding on the `openbao`
+application refuses anyone else, who then does not see the app on their dashboard.
+Both checks read the `access` entry in `apps/openbao.yaml`. Besides `default`, the role grants only
 `ssh-sign-admin`, which signs [SSH certificates](../ssh-certificates/index.md) and
 reads nothing. Management stays with OpenTofu through the Kubernetes path above.
 
