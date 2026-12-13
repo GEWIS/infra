@@ -64,38 +64,6 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Repository: repo.md
-  - Service PCs:
-      - Overview: service-pc/index.md
-      - Options: service-pc/options.md
-      - Touchscreens: service-pc/touch.md
-      - NFC reader: service-pc/nfc.md
-      - Remote access: service-pc/remote.md
-      - Installing: service-pc/install.md
-  - Hosts:
-      - pcgewisa:
-          - Overview: pcgewisa/index.md
-      - pcgewisb:
-          - Overview: pcgewisb/index.md
-      - pcgewisc:
-          - Overview: pcgewisc/index.md
-      - pcgewisd:
-          - Overview: pcgewisd/index.md
-      - pcgewisinfo:
-          - Overview: pcgewisinfo/index.md
-      - s3-01:
-          - Overview: s3-01/index.md
-          - Architecture: s3-01/architecture.md
-          - Prerequisites: s3-01/prerequisites.md
-          - Credentials: s3-01/credentials.md
-          - First-time setup: s3-01/setup.md
-          - Applying: s3-01/applying.md
-          - State: s3-01/state.md
-          - Disks: s3-01/disks.md
-          - SeaweedFS: s3-01/seaweedfs.md
-          - Gotchas: s3-01/gotchas.md
-  - Host add-ons:
-      - NVIDIA driver: nvidia.md
-      - Zabbix agent: zabbix-agent.md
   - Talos cluster:
       - Overview: talos/index.md
       - Prerequisites: talos/prerequisites.md
@@ -191,3 +159,35 @@ nav:
       - The CA and the role: ssh-certificates/ca.md
       - Hosts: ssh-certificates/hosts.md
       - Signing and logging in: ssh-certificates/signing.md
+  - Service PCs:
+      - Overview: service-pc/index.md
+      - Options: service-pc/options.md
+      - Touchscreens: service-pc/touch.md
+      - NFC reader: service-pc/nfc.md
+      - Remote access: service-pc/remote.md
+      - Installing: service-pc/install.md
+  - Host add-ons:
+      - NVIDIA driver: nvidia.md
+      - Zabbix agent: zabbix-agent.md
+  - Hosts:
+      - pcgewisa:
+          - Overview: pcgewisa/index.md
+      - pcgewisb:
+          - Overview: pcgewisb/index.md
+      - pcgewisc:
+          - Overview: pcgewisc/index.md
+      - pcgewisd:
+          - Overview: pcgewisd/index.md
+      - pcgewisinfo:
+          - Overview: pcgewisinfo/index.md
+      - s3-01:
+          - Overview: s3-01/index.md
+          - Architecture: s3-01/architecture.md
+          - Prerequisites: s3-01/prerequisites.md
+          - Credentials: s3-01/credentials.md
+          - First-time setup: s3-01/setup.md
+          - Applying: s3-01/applying.md
+          - State: s3-01/state.md
+          - Disks: s3-01/disks.md
+          - SeaweedFS: s3-01/seaweedfs.md
+          - Gotchas: s3-01/gotchas.md
