@@ -38,7 +38,7 @@ provider "authentik" {
 }
 
 provider "vault" {
-  address = var.bao_address
+  address = local.apps.openbao.url
 
   auth_login {
     path = "auth/kubernetes/login"

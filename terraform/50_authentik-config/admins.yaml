@@ -1,0 +1,7 @@
+teams:
+  - cbcadmin-chair
+  - cbcadmin-infra
+  - cbcadmin-mail
+
+accounts:
+  a10253: [cbcadmin-chair, cbcadmin-infra, cbcadmin-mail]
