@@ -3,7 +3,6 @@
     "tofu"
     "talos"
     "sealed-secrets"
-    "authentik"
     "keycloak"
   ];
 

@@ -102,16 +102,11 @@ nav:
       - MariaDB: databases/mariadb.md
       - Backups: databases/backups.md
       - Longhorn: databases/longhorn.md
-  - Authentik:
-      - Overview: authentik/index.md
-      - Deployment: authentik/deployment.md
-      - Media: authentik/media.md
-      - Configuration: authentik/configuration.md
-      - Applying: authentik/applying.md
-  - Keycloak:
-      - Overview: keycloak/index.md
-      - Forward auth: keycloak/forward-auth.md
-      - Applying: keycloak/applying.md
+  - Authentication:
+      - Overview: auth/index.md
+      - Logging in: auth/login.md
+      - Applications: auth/applications.md
+      - Groups: auth/groups.md
   - Container registry:
       - Overview: registry/index.md
       - Two names: registry/exposure.md

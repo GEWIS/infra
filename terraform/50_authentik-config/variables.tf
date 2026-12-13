@@ -7,19 +7,13 @@ variable "state_passphrase" {
 variable "authentik_url" {
   description = "authentik base URL. It is part of every OIDC issuer authentik hands out."
   type        = string
-  default     = "https://authentik.gewis.nl"
+  default     = "https://sso.gewis.nl"
 }
 
 variable "kubeconfig_path" {
   description = "Kubeconfig used to read the authentik API token from the cluster. Defaults to the repository's .kube/config: the NetBird proxy kubeconfig, or a mint-creds break-glass certificate while one is valid."
   type        = string
   default     = null
-}
-
-variable "bao_address" {
-  description = "OpenBao API address."
-  type        = string
-  default     = "https://openbao.gewis.nl"
 }
 
 variable "bao_role" {
@@ -34,8 +28,3 @@ variable "bao_jwt" {
   sensitive   = true
 }
 
-variable "ad_bind_password" {
-  description = "Password for the Active Directory bind account. Exported from secrets/authentik.yaml by .envrc; never set it by hand."
-  type        = string
-  sensitive   = true
-}

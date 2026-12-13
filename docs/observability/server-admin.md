@@ -26,8 +26,8 @@ keeps working while nobody can log in.
 
 A login depends on Keycloak at `auth.gewis.nl`, realm `GEWISWG`, and through it
 on Active Directory, so directory outages take Grafana logins with them. See
-[Keycloak](../keycloak/index.md#oidc-clients) for where the `roles` claim the
-org mapping reads comes from.
+[Keycloak's OIDC clients](../auth/index.md#oidc-clients) for where the `roles`
+claim the org mapping reads comes from.
 
 `role_attribute_strict` is `true`. An account whose roles match no mapping entry
 is refused outright rather than landing in the empty `Main Org.` as a Viewer, so

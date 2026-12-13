@@ -37,9 +37,10 @@ layer — see [Layers](../cluster/layers.md).
 
 The auth service is an authentik **proxy provider** in `forward_single` mode, served
 by a dedicated outpost that authentik deploys itself through the
-`Local Kubernetes Cluster` service connection — `terraform/50_authentik-config/proxy.tf`
-declares the provider, the application and the outpost, and authentik creates the
-`ak-outpost-cbc` Deployment and Service in its own namespace.
+`Local Kubernetes Cluster` service connection — `terraform/50_authentik-config`
+declares the provider and the application from `apps/hubble.yaml` and the
+outpost in `proxy.tf`, and authentik creates the `ak-outpost-cbc` Deployment
+and Service in its own namespace.
 
 Two details make it work:
 

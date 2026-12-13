@@ -1,0 +1,9 @@
+name: OpenBao
+type: oidc
+url: https://openbao.gewis.nl
+launch_url: https://openbao.gewis.nl/ui/vault/auth?with=oidc%2F
+redirect_uris:
+  - https://openbao.gewis.nl/ui/vault/auth/oidc/oidc/callback
+  - http://localhost:8250/oidc/callback
+access:
+  login: [cbcadmin-infra]
