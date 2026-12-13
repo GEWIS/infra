@@ -13,7 +13,7 @@ cluster](talos/index.md). What runs inside it:
 | --- | --- |
 | [cluster](cluster/index.md) | Flux layering, ingress, certificates, DNS, OpenBao |
 | [databases](databases/index.md) | HA Postgres and MariaDB placement and their backup model |
-| [authentik](authentik/index.md) | The identity provider and how it is wired up |
+| [authentication](auth/index.md) | Identity providers, logging in, and the authorization model |
 | [observability](observability/index.md) | The LGTM stack and its tenancy model |
 | [seaweedfs-buckets](seaweedfs-buckets/index.md) | S3 buckets and the credentials the cluster reads for them |
 | [seaweedfs-backup](seaweedfs-backup/index.md) | The daily off-site copy of the SeaweedFS buckets to Scaleway |

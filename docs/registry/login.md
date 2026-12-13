@@ -11,7 +11,7 @@ ExternalSecret reads `keycloak/zot/zot` and templates it into the
 | Claim | Becomes |
 | --- | --- |
 | `preferred_username` | the zot user |
-| `groups` | zot groups: the AD groups the user is a direct member of, see [Keycloak](../keycloak/index.md#oidc-clients) |
+| `groups` | zot groups: the AD groups the user is a direct member of, see [Keycloak's OIDC clients](../auth/index.md#oidc-clients) |
 
 | Who | May |
 | --- | --- |
