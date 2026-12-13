@@ -3,40 +3,16 @@ data "authentik_service_connection_kubernetes" "local" {
 }
 
 resource "authentik_provider_proxy" "client" {
-  for_each = local.proxy_clients
+  for_each = local.proxy_apps
 
   name          = each.key
   mode          = "forward_single"
-  external_host = each.value.external_host
+  external_host = each.value.url
 
-  access_token_validity = lookup(each.value, "access_token_validity", null)
+  access_token_validity = each.value.access_token_validity
 
   authorization_flow = data.authentik_flow.authorization.id
   invalidation_flow  = data.authentik_flow.invalidation.id
-}
-
-resource "authentik_application" "proxy" {
-  for_each = local.proxy_clients
-
-  name              = each.value.display_name
-  slug              = each.key
-  protocol_provider = authentik_provider_proxy.client[each.key].id
-  meta_launch_url   = each.value.external_host
-}
-
-resource "authentik_policy_expression" "proxy_access" {
-  for_each = local.proxy_access_groups
-
-  name       = "${each.key}: ${join(", ", each.value)}"
-  expression = "return bool(set(${jsonencode(each.value)}) & set(request.user.attributes.get(\"groups\", [])))"
-}
-
-resource "authentik_policy_binding" "proxy_access" {
-  for_each = local.proxy_access_groups
-
-  target = authentik_application.proxy[each.key].uuid
-  policy = authentik_policy_expression.proxy_access[each.key].id
-  order  = 0
 }
 
 resource "authentik_outpost" "proxy" {

@@ -16,12 +16,6 @@ variable "kubeconfig_path" {
   default     = null
 }
 
-variable "bao_address" {
-  description = "OpenBao API address."
-  type        = string
-  default     = "https://openbao.gewis.nl"
-}
-
 variable "bao_role" {
   description = "OpenBao Kubernetes auth role to log in as."
   type        = string
@@ -33,3 +27,4 @@ variable "bao_jwt" {
   type        = string
   sensitive   = true
 }
+
