@@ -4,6 +4,7 @@
     ./admin.nix
     ./comin.nix
     ./common.nix
+    ./dock-presence.nix
     ./motd.nix
     ./netbird.nix
     ./nvidia.nix
