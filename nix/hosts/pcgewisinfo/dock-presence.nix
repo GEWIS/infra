@@ -9,12 +9,13 @@
     interface = "enp1s0";
     leaseFile = "/var/lib/dnsmasq/dnsmasq.leases";
 
-    # Placeholder dock MACs: replace each with a real dock MAC and its seat.
     docks = {
-      "02:00:00:00:00:d1" = "1";
-      "02:00:00:00:00:d2" = "2";
-      "02:00:00:00:00:d3" = "3";
-      "02:00:00:00:00:d4" = "4";
+      "80:6d:97:93:06:e0" = "1";
+      "80:6d:97:93:07:ef" = "2";
+      "80:6d:97:93:0a:5d" = "3";
+      "80:6d:97:93:08:6c" = "4";
+      "80:6d:97:93:06:ec" = "5";
+      "80:6d:97:93:0a:5c" = "6";
     };
 
     aurora.apiKeyFile = config.sops.secrets."aurora-pc-usage-key".path;

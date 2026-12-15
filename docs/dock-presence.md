@@ -3,7 +3,7 @@
 `gewis.dockPresence` detects which laptop is plugged into which dock. It is defined
 in `nix/modules/dock-presence.nix`, imported by every host through
 `nix/modules/default.nix`, and does nothing until a host sets
-`gewis.dockPresence.enable`. No host enables it yet.
+`gewis.dockPresence.enable`; pcgewisinfo enables it, see its [host page](pcgewisinfo/index.md).
 
 A dedicated adapter is wired to an isolated switch that only the docks sit on.
 The module runs a DHCP server there, so a docked laptop gets an address and
