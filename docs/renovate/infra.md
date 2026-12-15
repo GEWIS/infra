@@ -3,10 +3,9 @@
 This repository's `renovate.json` extends the [shared preset](preset.md) and
 adds four things:
 
-- **Automerge only under `flux/**` and `.github/**`.** Flux reconciles those on
-  merge, so a merged pull request deploys on its own. Everything else —
-  `terraform/` in particular — waits for a manual `tofu apply`, so Renovate
-  opens pull requests there but never merges them.
+- **No automerge anywhere.** Every update — `flux/**`, `terraform/` and
+  `.github/**` alike — is a pull request a human merges, so nothing deploys
+  without a person having reviewed it.
 - **`flake.lock` is maintained weekly.** The nix manager is enabled here with
   lock-file maintenance: one pull request a week that refreshes the lock file.
   It is merged by hand, because comin deploys every push to `main`.

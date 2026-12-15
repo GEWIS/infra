@@ -21,14 +21,7 @@
       "extractVersionTemplate": "^v(?<version>.*)$"
     }
   ],
-  "platformAutomerge": true,
   "packageRules": [
-    {
-      "description": "Flux applies these on merge; tofu-managed terraform/ waits for a manual apply, so it is not automerged",
-      "matchFileNames": ["flux/**", ".github/**"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
-    },
     {
       "description": "The Cilium chart and the dashboard fetched from the same tag land together",
       "matchPackageNames": ["cilium", "cilium/cilium"],
