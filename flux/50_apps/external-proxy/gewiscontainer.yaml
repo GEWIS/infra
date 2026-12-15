@@ -50,9 +50,6 @@ spec:
     - name: planka
       port: 9825
       targetPort: 9825
-    - name: vaultwarden
-      port: 9401
-      targetPort: 9401
     - name: pkg
       port: 9001
       targetPort: 9001
@@ -138,9 +135,6 @@ ports:
     protocol: TCP
   - name: planka
     port: 9825
-    protocol: TCP
-  - name: vaultwarden
-    port: 9401
     protocol: TCP
   - name: pkg
     port: 9001
@@ -256,11 +250,6 @@ spec:
       services:
         - name: gewiscontainer-lan
           port: 9825
-    - kind: Rule
-      match: Host(`vault.gewis.nl`)
-      services:
-        - name: gewiscontainer-lan
-          port: 9401
     - kind: Rule
       match: Host(`pkg.gewis.nl`)
       services:
