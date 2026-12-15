@@ -97,6 +97,11 @@ locals {
       namespace     = "zot"
       redirect_uris = ["https://registry.gewis.nl/zot/auth/callback/oidc"]
     }
+    libredb = {
+      client_id     = "libredb"
+      namespace     = "libredb"
+      redirect_uris = ["https://libredb.gewis.nl/api/auth/oidc/callback"]
+    }
   }
 
   client_read_policies = merge(
