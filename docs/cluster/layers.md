@@ -21,6 +21,9 @@ together with everything it applied.
 | `external-apps` | `GEWIS/k8s-apps`, branch `main` | the app Kustomizations from `k8s-apps`, each applied from its own repo as a ServiceAccount of its own (see [app namespaces](app-namespaces.md)); declared in `flux/clusters/gewis-prod/60_external_apps.yaml` |
 | `access` | `flux/70_access/` | the RoleBindings and NetBird ClusterProxy from the [app access](app-access.md) list; it needs the app namespaces from `external-apps` |
 
+Each namespace's `network-policy.yaml` reconciles in the layer that holds the
+namespace; see [network policies](network-policies.md).
+
 Three dependencies carry real weight and none is cosmetic:
 
 - **`controllers` depends on `sealed-secrets`** because it applies `SealedSecret`

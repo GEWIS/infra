@@ -16,3 +16,7 @@ already holds `NET_ADMIN`, so this needs no extra capability or kernel module.
 The same release also announces LoadBalancer IPs over L2
 (`l2announcements.enabled=true`), which is how Traefik's address reaches the LAN —
 see [Ingress](ingress.md).
+
+The same values also carry `policyAuditMode = true` and the static Hubble
+exporter that writes audit flows to disk, and `network-policy.tf` holds the
+`from-nodes` policy; see [network policies](../cluster/network-policies.md).

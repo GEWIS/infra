@@ -1,0 +1,22 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: namespace-isolation
+  namespace: openbao
+spec:
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - {}
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: external-secrets
+            app.kubernetes.io/name: external-secrets
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: niks3
+            app.kubernetes.io/name: niks3
+            app.kubernetes.io/component: server
+      toPorts:
+        - ports:
+            - port: "8200"
+              protocol: TCP

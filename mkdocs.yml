@@ -85,6 +85,7 @@ nav:
       - Kite: cluster/kite.md
       - App access: cluster/app-access.md
       - App namespaces: cluster/app-namespaces.md
+      - Network policies: cluster/network-policies.md
       - Ingress (Traefik): cluster/traefik.md
       - Certificates: cluster/certificates.md
       - DNS: cluster/dns.md
