@@ -8,7 +8,7 @@ let
   cfg = config.gewis.dockPresence;
 
   stateDir = "/var/lib/dock-presence";
-  leaseFile = "${stateDir}/dnsmasq.leases";
+  managedLeaseFile = "${stateDir}/dnsmasq.leases";
   macRegex = "([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}";
   reportUrl = lib.escapeShellArg "${lib.removeSuffix "/" cfg.aurora.url}/api/handler/screen/info/pc-usage";
 
@@ -45,7 +45,7 @@ let
     dhcp-range=${cfg.dhcpRange.start},${cfg.dhcpRange.end},${cfg.leaseTime}
     dhcp-option=3
     dhcp-option=6
-    dhcp-leasefile=${leaseFile}
+    dhcp-leasefile=${cfg.leaseFile}
     dhcp-script=${lib.getExe onLease}
     script-on-renewal
   '';
@@ -66,7 +66,7 @@ let
       while read -r mac pcId; do
         lease="$(awk -v mac="$mac" -v now="$now" \
           '$2 == mac && $1 > now && $1 > best { best = $1; line = $3 " " $4 } END { print line }' \
-          ${leaseFile} || true)"
+          ${cfg.leaseFile} || true)"
         occupied=no
         if [ -n "$lease" ]; then
           read -r ip host <<< "$lease"
@@ -166,6 +166,27 @@ in
       '';
     };
 
+    manageDhcp = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Run the module's own dnsmasq instance on {option}`interface`. With false
+        the host's services.dnsmasq stays the only DHCP server: the module
+        attaches its lease hook to that server and reads {option}`leaseFile`.
+      '';
+    };
+
+    leaseFile = lib.mkOption {
+      type = lib.types.str;
+      default = managedLeaseFile;
+      example = "/var/lib/dnsmasq/dnsmasq.leases";
+      description = ''
+        Lease file the reporter reads. With manageDhcp false this must be the
+        lease file of the host's services.dnsmasq; the module writes it into
+        that server's settings, so server and reporter cannot drift apart.
+      '';
+    };
+
     docks = lib.mkOption {
       type = lib.types.attrsOf (lib.types.strMatching "([1-9]|10)");
       default = { };
@@ -216,23 +237,25 @@ in
         assertion = lib.allUnique (lib.attrValues cfg.docks);
         message = "gewis.dockPresence.docks: two docks map to the same aurora seat.";
       }
+      {
+        assertion = cfg.manageDhcp || config.services.dnsmasq.enable;
+        message = "gewis.dockPresence.manageDhcp = false requires services.dnsmasq.enable = true on this host.";
+      }
     ];
 
-    networking.networkmanager.unmanaged = lib.mkIf config.networking.networkmanager.enable [
+    networking.networkmanager.unmanaged = lib.mkIf (cfg.manageDhcp && config.networking.networkmanager.enable) [
       "interface-name:${cfg.interface}"
     ];
 
-    networking.firewall.interfaces.${cfg.interface}.allowedUDPPorts = [ 67 ];
+    networking.firewall.interfaces.${cfg.interface}.allowedUDPPorts = lib.mkIf cfg.manageDhcp [ 67 ];
 
-    users.users.dock-presence = {
+    users.users.dock-presence = lib.mkIf cfg.manageDhcp {
       isSystemUser = true;
       group = "dock-presence";
     };
-    users.groups.dock-presence = { };
+    users.groups.dock-presence = lib.mkIf cfg.manageDhcp { };
 
-    # Dedicated unit rather than services.dnsmasq: that module allows one
-    # instance and would merge this config (port=0 included) into another DNS server.
-    systemd.services.dock-presence-dhcp = {
+    systemd.services.dock-presence-dhcp = lib.mkIf cfg.manageDhcp {
       description = "DHCP server for the dock presence network";
       wantedBy = [ "multi-user.target" ];
       after = [ "network.target" ];
@@ -243,7 +266,7 @@ in
       preStart = ''
         ip link set dev ${cfg.interface} up
         ip address replace ${cfg.address}/${toString cfg.prefixLength} dev ${cfg.interface}
-        touch ${leaseFile}
+        touch ${cfg.leaseFile}
         chown -R dock-presence ${stateDir}
         dnsmasq --test -C ${dnsmasqConf}
       '';
@@ -259,9 +282,17 @@ in
       };
     };
 
+    # Shared mode: attach the lease hook and pin the lease file on the host's
+    # existing DHCP server.
+    services.dnsmasq.settings = lib.mkIf (!cfg.manageDhcp) {
+      dhcp-leasefile = cfg.leaseFile;
+      dhcp-script = lib.getExe onLease;
+      script-on-renewal = true;
+    };
+
     systemd.services.dock-presence-report = {
       description = "Report docked laptops to aurora";
-      after = [ "dock-presence-dhcp.service" ];
+      after = lib.optional cfg.manageDhcp "dock-presence-dhcp.service";
       serviceConfig = {
         Type = "oneshot";
         ExecStart = lib.getExe report;

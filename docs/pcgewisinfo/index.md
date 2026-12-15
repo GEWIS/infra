@@ -35,11 +35,18 @@ a client has pinned stays valid across reboots.
 | Interface | Role |
 | --- | --- |
 | `enp0s31f6` | Uplink, DHCP client |
-| `enp1s0` | Booth LAN, static `10.0.0.1/24` |
+| `enp1s0` | Booth LAN, static `10.0.0.1/24`; a cascaded switch carries the docking stations |
 
 dnsmasq serves DHCP on `enp1s0` only (`bind-interfaces`, with the uplink
 explicitly excluded), handing out `10.0.0.100–200`. The two printers hold
 infinite static leases by MAC: `10.0.0.10` and `10.0.0.11`.
+
+Docking stations sit on this LAN too, behind a second switch cascaded from
+`enp1s0`. [Dock presence](../dock-presence.md) watches the same network in
+shared mode: dnsmasq stays the only DHCP server and sends no gateway or DNS
+option, so a docked laptop keeps its uplink route while still reaching the
+printers directly. The module reports occupied seats to aurora from DHCP
+leases and ARP checks.
 
 On the LAN interface the firewall opens 53/udp, 67/udp, 53/tcp and 22/tcp.
 
@@ -123,3 +130,4 @@ Adding or removing a recipient goes through `nix/recipients.nix`,
 | `rdpPassword` | Password for [remote access](../service-pc/remote.md); owned by `gewis` |
 | `cbcPassword` | Hashed password for `cbc`; `neededForUsers` |
 | `netbird-setupkey` | Setup key the NetBird client enrols with |
+| `aurora-pc-usage-key` | Aurora integration key (scope `setInfoPcUsage`) for [dock presence](../dock-presence.md) seat reports |

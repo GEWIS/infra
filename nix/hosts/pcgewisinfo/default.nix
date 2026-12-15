@@ -6,6 +6,7 @@ in
 {
   imports = [
     ./boot.nix
+    ./dock-presence.nix
     ./fonts.nix
     ./networking.nix
     ./printers.nix
