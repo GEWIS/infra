@@ -78,7 +78,7 @@ data:
           - sudosos/dashboard
           - sudosos/point-of-sale
       - repository: gewis/sudosos
-        workflow: wallet-test-image.yml
+        workflow: wallet-image.yml
         paths:
           - sudosos/wallet
       - repository: gewis/sudosos
