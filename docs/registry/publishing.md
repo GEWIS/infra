@@ -9,7 +9,7 @@ checks before zot accepts it at all:
 | Check | Effect |
 | --- | --- |
 | `repository_owner_id == '1815510'` | only repositories of the `GEWIS` organisation; the ID survives renames |
-| `ref` is `refs/heads/main`, `master`, `develop` or `refs/tags/v*` | other branches are refused |
+| `ref` is `refs/heads/main`, `master`, `develop`, `next` or `refs/tags/v*` | other branches are refused |
 | `event_name` is `push`, `release` or `workflow_dispatch` | pull requests are refused, including `pull_request_target`, `workflow_run` and `issue_comment`, which run with the base branch's `ref` |
 | user = lowercased `owner/repo` | the identity that `publishers.yaml` grants push to |
 | group `github-develop` when `ref` is `refs/heads/develop` | limits the push to the `develop` tag, see below |
