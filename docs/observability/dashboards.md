@@ -24,9 +24,9 @@ which is what makes an import idempotent.
 (`install/kubernetes/cilium/files/cilium-agent/dashboards/`), not a grafana.com
 entry, so it is fetched raw at a tag. A Renovate `customManager` in
 `renovate.json` matches `cilium/cilium/v…` in `dashboards.tf` and bumps it
-against GitHub releases. It is a **separate PR** from the chart version in
-`terraform/20_talos-bootstrap`, so land the two together or the dashboard drifts
-from the agent that serves the metrics.
+against GitHub releases. Renovate groups it with the chart version in
+`terraform/20_talos-bootstrap`, so the two land in **one PR** and the dashboard
+cannot drift from the agent that serves the metrics.
 
 The other dashboards in that directory are not imported:
 

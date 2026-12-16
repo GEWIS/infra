@@ -42,6 +42,7 @@ flux/30_config/            Flux layer: cluster-wide objects of those operators
 flux/30_openbao/           Flux layer: OpenBao
 flux/40_services/          Flux layer: resolver, node exporter, Postgres, MariaDB
 flux/50_apps/              Flux layer: authentik, LGTM stack, niks3 Nix cache, UI routes
+renovate/gewis.json         shared Renovate preset
 docs/                  per-host and cluster operational detail
 ```
 
@@ -129,8 +130,8 @@ Flakes only see git-tracked files, so `git add` new files before building or
 running `tofu plan`; an untracked file is invisible to the build even though it
 is plainly on disk.
 
-Renovate automerges minor and patch bumps across `flux/` and pinned versions
-in `terraform/`.
+Renovate keeps third-party versions current. Every update is a pull request a
+human merges — nothing automerges. See [Renovate](renovate/index.md).
 
 ## Checks
 

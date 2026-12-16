@@ -1,0 +1,45 @@
+# The shared preset
+
+`renovate/gewis.json` is the one Renovate configuration all four GEWIS GitOps
+repositories extend. Every rule in it exists because a Renovate default got in
+the way:
+
+- **`ignorePaths: []`** — `config:recommended` inherits `:ignoreModulesAndTests`,
+  whose `ignorePaths` contain `**/test/**`. That hides real deployments that
+  happen to live under a `test/` directory: `CBC/webhost/test` in k8s-apps,
+  `nextcloud/overlays/test` in cbc-deployments, `sudosos/overlays/test` and
+  `parelpracht/overlays/test` in abc-deployments. Clearing the list makes
+  Renovate see all of them.
+- **`flux` and `kubernetes` on `/\.ya?ml$/`** — the `kubernetes` manager ships
+  with no default file patterns, so the raw `image:` references in the
+  deployment repositories would stay invisible. The broad pattern also matches
+  the `*/test/*` files once `ignorePaths` is cleared. The sops-encrypted
+  `secrets/*.yaml` parse to no Kubernetes documents and are skipped harmlessly.
+- **GEWIS images excluded** — the pattern `/(^|[./])gewis[./]/` matches
+  `ghcr.io/gewis/…`, `registry.net.gewis.nl/…` and
+  `abc.docker-registry.gewis.nl/…` without copying any hostname: those images
+  are deployed by `gewis-deployments[bot]` or by maintainers, and Renovate must
+  leave them alone.
+- **Floating tags pinned to a digest** — `alpine`, `latest` and `nonroot`
+  carry no version, so no version bump can ever move them. `pinDigests` is the
+  only way Renovate can track them, and it then opens a pull request whenever
+  the tag moves.
+
+`postUpdateOptions: gomodTidy` keeps `go.mod` tidy after a Go module bump —
+cbc-deployments carries one Go module.
+
+## Adopting it
+
+A new repository copies this three-line `renovate.json` into its root, and an
+organization owner adds the repository to the
+[App installation](index.md):
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>GEWIS/infra//renovate/gewis"]
+}
+```
+
+The preset resolves against `main` of this repository, so a change here takes
+effect in every repository on its next run.

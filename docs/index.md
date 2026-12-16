@@ -18,6 +18,7 @@ cluster](talos/index.md). What runs inside it:
 | [seaweedfs-buckets](seaweedfs-buckets/index.md) | S3 buckets and the credentials the cluster reads for them |
 | [seaweedfs-backup](seaweedfs-backup/index.md) | The daily off-site copy of the SeaweedFS buckets to Scaleway |
 | [ssh-certificates](ssh-certificates/index.md) | OpenBao as the CA for short-lived SSH user certificates |
+| [renovate](renovate/index.md) | What keeps third-party versions current in the GitOps repositories |
 
 ## Hosts
 

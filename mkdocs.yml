@@ -160,6 +160,10 @@ nav:
       - The CA and the role: ssh-certificates/ca.md
       - Hosts: ssh-certificates/hosts.md
       - Signing and logging in: ssh-certificates/signing.md
+  - Renovate:
+      - Overview: renovate/index.md
+      - Shared preset: renovate/preset.md
+      - infra: renovate/infra.md
   - Service PCs:
       - Overview: service-pc/index.md
       - Options: service-pc/options.md

@@ -1,0 +1,20 @@
+# Renovate on infra
+
+This repository's `renovate.json` extends the [shared preset](preset.md) and
+adds four things:
+
+- **No automerge anywhere.** Every update — `flux/**`, `terraform/` and
+  `.github/**` alike — is a pull request a human merges, so nothing deploys
+  without a person having reviewed it.
+- **`flake.lock` is maintained weekly.** The nix manager is enabled here with
+  lock-file maintenance: one pull request a week that refreshes the lock file.
+  It is merged by hand, because comin deploys every push to `main`.
+- **Cilium lands as a single pull request.** The chart version in
+  `terraform/20_talos-bootstrap` and the dashboard tag fetched in
+  `terraform/60_grafana-config/dashboards.tf` are grouped, so the dashboard
+  cannot drift from the agent that serves its metrics. See
+  [Dashboards](../observability/dashboards.md).
+- **Talos and Kubernetes versions stay manual.** The `talos_version` and
+  `kubernetes_version` locals in `terraform/10_talos-hosts` are deliberately
+  not tracked: upgrades run through `talosctl upgrade`, and bumping the local
+  alone upgrades nothing. See the [Talos template](../talos/template.md).
