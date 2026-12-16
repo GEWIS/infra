@@ -82,8 +82,8 @@ spec:
                   validations:
                     - expression: "claims.repository_owner_id == '1815510'"
                       message: only repositories of the GEWIS organisation may publish
-                    - expression: "claims.ref in ['refs/heads/main', 'refs/heads/master', 'refs/heads/develop'] || claims.ref.startsWith('refs/tags/v')"
-                      message: only main, master, develop and v* tags may publish
+                    - expression: "claims.ref in ['refs/heads/main', 'refs/heads/master', 'refs/heads/develop', 'refs/heads/next'] || claims.ref.startsWith('refs/tags/v')"
+                      message: only main, master, develop, next and v* tags may publish
                     - expression: "claims.event_name in ['push', 'release', 'workflow_dispatch']"
                       message: only push, release and manual runs may publish
                   username: "claims.repository.lowerAscii()"
