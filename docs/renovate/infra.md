@@ -3,9 +3,14 @@
 This repository's `renovate.json` extends the [shared preset](preset.md) and
 adds four things:
 
-- **No automerge anywhere.** Every update — `flux/**`, `terraform/` and
-  `.github/**` alike — is a pull request a human merges, so nothing deploys
-  without a person having reviewed it.
+- **Automerge stays limited to what cannot break a deploy.** Patch bumps and
+  floating-tag digest moves (from the [shared preset](preset.md)) merge on
+  their own, as do GitHub Actions minor and patch bumps under `.github/**` —
+  those change nothing that runs. `terraform/` is carved out: a merged bump
+  sits in `main` until the next manual `tofu apply` absorbs it, so even a
+  patch there stays a reviewed pull request. Everything else — `flux/**`
+  minor, the weekly `flake.lock` PR — is a pull request a human merges.
+
 - **`flake.lock` is maintained weekly.** The nix manager is enabled here with
   lock-file maintenance: one pull request a week that refreshes the lock file.
   It is merged by hand, because comin deploys every push to `main`.

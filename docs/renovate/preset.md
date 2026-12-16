@@ -24,6 +24,11 @@ the way:
   carry no version, so no version bump can ever move them. `pinDigests` is the
   only way Renovate can track them, and it then opens a pull request whenever
   the tag moves.
+- **Patch and digest updates merge automatically** — `platformAutomerge`
+  drives GitHub's native auto-merge. A patch bump and a floating tag that
+  moved are the smallest possible changes, and rolling one back in GitOps is
+  a `git revert`. Everything else opens a pull request a human merges.
+
 
 `postUpdateOptions: gomodTidy` keeps `go.mod` tidy after a Go module bump —
 cbc-deployments carries one Go module.

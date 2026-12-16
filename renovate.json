@@ -26,6 +26,18 @@
       "description": "The Cilium chart and the dashboard fetched from the same tag land together",
       "matchPackageNames": ["cilium", "cilium/cilium"],
       "groupName": "cilium"
+    },
+    {
+      "description": "GitHub Actions updates change nothing that deploys",
+      "matchFileNames": [".github/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "terraform/ waits for a manual tofu apply, so a merged bump would land unreviewed",
+      "matchFileNames": ["terraform/**"],
+      "automerge": false
     }
   ]
 }
+

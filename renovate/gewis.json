@@ -3,6 +3,7 @@
   "description": "Shared by every GEWIS GitOps repo. See https://gewis.github.io/infra/renovate/",
   "extends": ["config:recommended"],
   "ignorePaths": [],
+  "platformAutomerge": true,
   "flux": {
     "managerFilePatterns": ["/\\.ya?ml$/"]
   },
@@ -22,6 +23,12 @@
       "matchDatasources": ["docker"],
       "matchCurrentValue": "/^[a-z]+$/",
       "pinDigests": true
+    },
+    {
+      "description": "Patch bumps and floating-tag digest moves merge automatically; rolling back is a git revert",
+      "matchUpdateTypes": ["patch", "pinDigest", "digest"],
+      "automerge": true
     }
   ]
 }
+
