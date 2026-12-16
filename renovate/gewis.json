@@ -4,6 +4,7 @@
   "extends": ["config:recommended"],
   "ignorePaths": [],
   "platformAutomerge": true,
+  "minimumReleaseAge": "3 days",
   "flux": {
     "managerFilePatterns": ["/\\.ya?ml$/"]
   },

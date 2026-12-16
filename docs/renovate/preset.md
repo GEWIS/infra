@@ -1,8 +1,7 @@
 # The shared preset
 
 `renovate/gewis.json` is the one Renovate configuration all four GEWIS GitOps
-repositories extend. Every rule in it exists because a Renovate default got in
-the way:
+repositories extend. Every setting in it has a reason:
 
 - **`ignorePaths: []`** — `config:recommended` inherits `:ignoreModulesAndTests`,
   whose `ignorePaths` contain `**/test/**`. That hides real deployments that
@@ -28,7 +27,12 @@ the way:
   drives GitHub's native auto-merge. A patch bump and a floating tag that
   moved are the smallest possible changes, and rolling one back in GitOps is
   a `git revert`. Everything else opens a pull request a human merges.
-
+- **Releases age for three days before Renovate proposes them** —
+  `minimumReleaseAge` holds back any version published less than three days
+  ago, in every repository and for every update type. Every merge reaches
+  production through Flux or comin regardless of who merges, so a brand-new,
+  possibly broken release never gets there — the protection covers hand-merges
+  as much as automerges.
 
 `postUpdateOptions: gomodTidy` keeps `go.mod` tidy after a Go module bump —
 cbc-deployments carries one Go module.
