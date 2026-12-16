@@ -5,8 +5,9 @@ adds four things:
 
 - **Automerge stays limited to what cannot break a deploy.** Patch bumps and
   floating-tag digest moves (from the [shared preset](preset.md)) merge on
-  their own, as do GitHub Actions minor and patch bumps under `.github/**` —
-  those change nothing that runs. `terraform/` is carved out: a merged bump
+  their own, as does every GitHub Actions bump under `.github/**` — action
+  tags only ever move a major version, and those changes run no deploy.
+  `terraform/` is carved out: a merged bump
   sits in `main` until the next manual `tofu apply` absorbs it, so even a
   patch there stays a reviewed pull request. Everything else — `flux/**`
   minor, the weekly `flake.lock` PR — is a pull request a human merges.

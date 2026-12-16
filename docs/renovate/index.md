@@ -8,7 +8,7 @@ and `flake.lock` here.
 
 | Repository | What Renovate updates | How pull requests are merged |
 | --- | --- | --- |
-| [infra](infra.md) | `flake.lock`, everything under `flux/`, GitHub Actions, Terraform providers and modules, the Cilium chart and its dashboard | patch and digest updates automerge; the rest by hand |
+| [infra](infra.md) | `flake.lock`, everything under `flux/`, GitHub Actions, Terraform providers and modules, the Cilium chart and its dashboard | patch, digest and Actions updates automerge; the rest by hand |
 | [k8s-apps](https://github.com/GEWIS/k8s-apps) | Helm releases and container images | patch and digest updates automerge; the rest by hand — a merge deploys to production through Flux |
 | [cbc-deployments](https://github.com/GEWIS/cbc-deployments) | container images in the raw deployments | patch and digest updates automerge; the rest by hand |
 | [abc-deployments](https://github.com/GEWIS/abc-deployments) | third-party sidecar images only; GEWIS-built images are bumped by their own release pipelines | patch and digest updates automerge; the rest by hand |
