@@ -10,6 +10,7 @@ in
 {
   services.printing = {
     enable = true;
+    browsed.enable = false;
     drivers = lib.singleton (
       pkgs.linkFarm "drivers" [
         {
