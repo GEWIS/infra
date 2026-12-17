@@ -115,11 +115,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797435781,
-        "narHash": "sha256-lNGOZbe8JfNp/cQCByEwpxIvO4OYyITYWQiHyS0ApGA=",
+        "lastModified": 1797509434,
+        "narHash": "sha256-cTvX6QSs6Zq8m/ZP/ppHdTBSUmREvCuHsdT6e//N2UE=",
         "owner": "GEWIS",
         "repo": "GEPRINT",
-        "rev": "c3cbd4700cd211f46fe935b2d00d8ffddaef8bc2",
+        "rev": "789fea086d4c5ae6bbb0cd48550f5ce8f1e25ebb",
         "type": "github"
       },
       "original": {
