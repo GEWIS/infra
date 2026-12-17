@@ -32,7 +32,7 @@ to the reverse proxy on `:8443`, sending SNI `print.gewis.nl` (ServersTransport
 and forwards to GEPRINT over the mesh. The NetBird service for `print.gewis.nl` has
 **no authentication** configured in the dashboard; Keycloak in Traefik is the only
 login. The CiliumNetworkPolicy `reverse-proxy` therefore lets only Traefik and the
-Nextcloud pods in `nextcloud-test` reach `:8443`, so no other pod can get past
+Nextcloud pods in `nextcloud-test` and `nextcloud-prod` reach `:8443`, so no other pod can get past
 Keycloak by connecting to the proxy directly. Probes on `:8080` and WireGuard over
 UDP stay open.
 

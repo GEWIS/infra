@@ -66,7 +66,7 @@ own; the login and the network around it decide who can print.
 ### Printing from Nextcloud
 
 The Nextcloud app `geprint` ([RubenLWF/nextcloud-geprint](https://github.com/RubenLWF/nextcloud-geprint),
-configured in `cbc-deployments`, enabled in `nextcloud-test` only) offers "Print" on
+configured in `cbc-deployments`, enabled in `nextcloud-test` and `nextcloud-prod`) offers "Print" on
 PDFs. It has no campus check of its own: nextcloud.test.gewis.nl and cloud.gewis.nl,
 like print.gewis.nl, point at router02 and are only reachable from inside TU/e. The
 action opens a print dialog in Nextcloud: a preview in Nextcloud's own PDF viewer,
@@ -77,7 +77,7 @@ The file goes from Nextcloud to pcgewisinfo only.
 Nextcloud resolves `print.gewis.nl` to the Service `netbird/print-internal`
 (`10.96.0.80`, a `hostAliases` entry), so it reaches the NetBird reverse proxy
 directly instead of through Traefik and Keycloak. The CiliumNetworkPolicy
-`reverse-proxy` admits the Nextcloud pods of that namespace, and nothing else but
+`reverse-proxy` admits the Nextcloud pods of those namespaces, and nothing else but
 Traefik, to the proxy; see [NetBird](../cluster/netbird.md).
 
 ## Fonts
