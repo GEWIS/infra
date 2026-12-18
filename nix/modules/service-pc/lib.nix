@@ -50,8 +50,9 @@ let
     windows="[]"
     listed=no
     for _ in $(seq 1 ${toString placeTimeoutSeconds}); do
-      if windows=$(shell_call List 2>/dev/null | "$jq" -r '.data[0]'); then
+      if listing=$(shell_call List 2>/dev/null); then
         listed=yes
+        windows=$(printf '%s' "$listing" | "$jq" -r '.data[0]')
         id=$(printf '%s' "$windows" | "$jq" -r --arg c "$class" "$select_id")
         [ -n "$id" ] && break
       fi
