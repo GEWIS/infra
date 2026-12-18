@@ -1,0 +1,33 @@
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  name: namespace-isolation
+spec:
+  evaluation:
+    synchronize:
+      enabled: true
+    generateExisting:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["namespaces"]
+  matchConditions:
+    - name: not-excluded
+      expression: "!(object.metadata.name in ['flux-system', 'kite'])"
+  generate:
+    - template:
+        interpolate: cel
+        value: |
+          apiVersion: cilium.io/v2
+          kind: CiliumNetworkPolicy
+          metadata:
+            name: namespace-isolation
+            namespace: (( object.metadata.name ))
+          spec:
+            endpointSelector: {}
+            ingress:
+              - fromEndpoints:
+                  - {}

@@ -5,6 +5,8 @@ locals {
     k8sServiceHost       = "localhost"
     k8sServicePort       = 7445
 
+    policyAuditMode = true
+
     ipv4 = { enabled = true }
 
     encryption = {
@@ -32,6 +34,12 @@ locals {
     hubble = {
       relay = { enabled = true }
       ui    = { enabled = true }
+      export = {
+        static = {
+          enabled   = true
+          allowList = [jsonencode({ verdict = ["AUDIT"] })]
+        }
+      }
     }
 
     securityContext = {

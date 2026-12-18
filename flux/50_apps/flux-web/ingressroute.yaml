@@ -31,22 +31,3 @@ spec:
         - name: flux-operator
           port: 9080
   tls: {}
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: flux-web-from-traefik
-  namespace: flux-system
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/name: flux-operator
-  ingress:
-    - fromEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: traefik
-            app.kubernetes.io/name: traefik
-      toPorts:
-        - ports:
-            - port: "9080"
-              protocol: TCP
