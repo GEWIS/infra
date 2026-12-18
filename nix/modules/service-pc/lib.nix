@@ -13,7 +13,8 @@ let
 
   # ExecStartPost runs the placement and fullscreen helpers back to back, and
   # each may spend its whole budget, so the unit start timeout has to cover
-  # both or systemd kills a browser that is merely slow to paint.
+  # both or systemd kills a browser that is merely slow to paint. An
+  # ExecStartPre comes on top of this.
   startTimeoutSeconds =
     2 * placeTimeoutSeconds + fullscreenAttempts + toolbarNudges * toolbarNudgeSeconds + 30;
 
@@ -320,6 +321,8 @@ let
     {
       description,
       exec,
+      startPre ? null,
+      startPreSeconds ? 0,
       wmClass ? null,
       workspace ? null,
       monitor ? null,
@@ -333,10 +336,12 @@ let
       wantedBy = [ "graphical-session.target" ];
       unitConfig.ConditionUser = cfg.user;
       serviceConfig = {
+        ExecStartPre = lib.optional (startPre != null) startPre;
         ExecStart = exec;
         Restart = restart;
         RestartSec = 5;
-        TimeoutStartSec = startTimeoutSeconds;
+        TimeoutStartSec =
+          if startPreSeconds == null then "infinity" else startTimeoutSeconds + startPreSeconds;
         ExecStartPost =
           lib.optional (workspace != null) "${placeScript} ${
             lib.escapeShellArgs [

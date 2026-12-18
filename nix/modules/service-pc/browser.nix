@@ -15,10 +15,27 @@ let
 
   browserUrl =
     browser:
-    if browser.url != null then
-      lib.escapeShellArg browser.url
-    else
-      ''"$(cat ${browser.urlFile})"'';
+    if browser.url != null then lib.escapeShellArg browser.url else ''"$(cat ${browser.urlFile})"'';
+
+  curlSeconds = 5;
+  pollSeconds = 2;
+
+  # Runs as ExecStartPre, so the placement helpers in ExecStartPost only start
+  # looking for the window once Firefox is actually being launched.
+  urlWaiter =
+    name: browser:
+    pkgs.writeShellScript "service-pc-wait-${name}" ''
+      set -eu
+      url=${browserUrl browser}
+      deadline=$(( $(date +%s) + ${toString browser.waitTimeout} ))
+      until ${lib.getExe pkgs.curl} -sSf --max-time ${toString curlSeconds} -o /dev/null "$url"; do
+        if [ ${toString browser.waitTimeout} -gt 0 ] && [ "$(date +%s)" -ge "$deadline" ]; then
+          echo "service-pc-browser-${name}: $url did not answer within ${toString browser.waitTimeout}s; starting anyway" >&2
+          break
+        fi
+        sleep ${toString pollSeconds}
+      done
+    '';
 
   # `--new-instance` keeps Firefox from handing the URL to an already running
   # instance and exiting, which would put the unit in a restart loop.
@@ -29,16 +46,6 @@ let
     pkgs.writeShellScript "service-pc-browser-${name}" ''
       set -eu
       url=${browserUrl browser}
-      ${lib.optionalString browser.waitForUrl ''
-        deadline=$(( $(date +%s) + ${toString browser.waitTimeout} ))
-        until ${lib.getExe pkgs.curl} -sSf --max-time 5 -o /dev/null "$url"; do
-          if [ ${toString browser.waitTimeout} -gt 0 ] && [ "$(date +%s)" -ge "$deadline" ]; then
-            echo "service-pc-browser-${name}: $url did not answer within ${toString browser.waitTimeout}s; starting anyway" >&2
-            break
-          fi
-          sleep 2
-        done
-      ''}
       profile="$HOME/.mozilla/firefox/service-pc-${name}"
       mkdir -p "$profile"
       exec env MOZ_ENABLE_WAYLAND=1 ${lib.getExe config.programs.firefox.finalPackage} \
@@ -76,6 +83,14 @@ in
       lib.nameValuePair (browserUnit name) (sessionUnit {
         description = "${name} browser for the service-PC session";
         exec = "${browserLauncher name browser}";
+        startPre = if browser.waitForUrl then "${urlWaiter name browser}" else null;
+        startPreSeconds =
+          if !browser.waitForUrl then
+            0
+          else if browser.waitTimeout == 0 then
+            null
+          else
+            browser.waitTimeout + curlSeconds + pollSeconds;
         wmClass = browserWmClass name;
         fullscreen = browser.kiosk;
         restart = "always";

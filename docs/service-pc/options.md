@@ -58,7 +58,7 @@ browsers are started straight onto a URL and never opened interactively.
 | `browsers.<name>.url` | `null` | URL to open. Exactly one of this or `urlFile` |
 | `browsers.<name>.urlFile` | `null` | File read at launch, for when the URL is itself a secret |
 | `browsers.<name>.kiosk` | `false` | Fullscreen once the window appears, by sending F11 until it takes |
-| `browsers.<name>.waitForUrl` | `true` | Poll the URL before starting, so a fast-booting PC does not land on an error page |
+| `browsers.<name>.waitForUrl` | `true` | Poll the URL in the unit's `ExecStartPre`, so a fast-booting PC does not land on an error page and placement only starts looking for the window once Firefox launches |
 | `browsers.<name>.waitTimeout` | `120` | Seconds to poll before starting anyway; `0` waits forever |
 
 Each browser is a separate Firefox instance with its own profile at
