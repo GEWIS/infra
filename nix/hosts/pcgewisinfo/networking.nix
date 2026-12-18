@@ -14,6 +14,10 @@ _: {
 
       dhcp-authoritative = true;
 
+      # Docks share this LAN: never send a gateway or DNS option, so docked
+      # laptops keep their uplink route. See docs/dock-presence.md.
+      dhcp-option = [ "3" "6" ];
+
       listen-address = [
         "10.0.0.1"
       ];
