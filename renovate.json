@@ -23,9 +23,20 @@
   ],
   "packageRules": [
     {
-      "description": "The Cilium chart and the dashboard fetched from the same tag land together",
+      "description": "Group cilium chart and dashboard",
       "matchPackageNames": ["cilium", "cilium/cilium"],
       "groupName": "cilium"
+    },
+    {
+      "description": "Allow github actions major/minor/patch",
+      "matchFileNames": [".github/**"],
+      "automerge": true
+    },
+
+    {
+      "description": "Disable automerge for terraform/ updates require manual `tofu apply`",
+      "matchFileNames": ["terraform/**"],
+      "automerge": false
     }
   ]
 }

@@ -130,8 +130,9 @@ Flakes only see git-tracked files, so `git add` new files before building or
 running `tofu plan`; an untracked file is invisible to the build even though it
 is plainly on disk.
 
-Renovate keeps third-party versions current. Every update is a pull request a
-human merges — nothing automerges. See [Renovate](renovate/index.md).
+Renovate keeps third-party versions current. Patch bumps and floating-tag
+digest moves merge automatically; everything else is a pull request a human
+merges. See [Renovate](renovate/index.md).
 
 ## Checks
 
