@@ -1,5 +1,5 @@
 module "nixos_anywhere" {
-  source = "github.com/numtide/nixos-anywhere//terraform/all-in-one?ref=1.13.0"
+  source = "github.com/numtide/nixos-anywhere//terraform/all-in-one?ref=1.14.0"
 
   nixos_system_attr      = var.nixos_system_attr
   nixos_partitioner_attr = var.nixos_partitioner_attr
