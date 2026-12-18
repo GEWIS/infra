@@ -124,11 +124,13 @@ spec:
         - ports:
             - port: "8443"
               protocol: TCP
-    # The Nextcloud geprint app pushes jobs straight to GEPRINT; only nextcloud-test has
-    # it enabled (cbc-deployments).
+    # The Nextcloud geprint app pushes jobs straight to GEPRINT (cbc-deployments).
     - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: nextcloud-test
+            io.kompose.service: nextcloud
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: nextcloud-prod
             io.kompose.service: nextcloud
       toPorts:
         - ports:

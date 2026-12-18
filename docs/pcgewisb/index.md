@@ -48,24 +48,32 @@ session, not with the display, and needs no window.
 
 | Interface | Role |
 | --- | --- |
-| `enp0s31f6` | Uplink, DHCP client via NetworkManager |
-| `enp2s0` | Lighting controller, static `169.254.0.1/16`, unmanaged by NetworkManager |
+| The other wired port | Uplink, DHCP client via NetworkManager |
+| `lights` | Lighting controller, static `169.254.0.1/16`, unmanaged by NetworkManager |
 
 The lights proxy sends ArtNet to `169.254.0.2`, the address the controller
 is set to; it sits on its own link because it must not be on the general
-network. `enp2s0` is excluded from NetworkManager (which GNOME enables), or
-its DHCP profile would take the port and leave it without `169.254.0.1`.
-Without that address the ArtNet traffic follows the default route out of the
-uplink and never reaches the controller.
+network. The controller port is named `lights` by a systemd link file that
+matches its MAC address `ac:15:a2:02:de:16`, so its name does not change when
+PCI devices move. A replaced network card needs its MAC in
+`nix/hosts/pcgewisb/networking.nix`. `lights` is excluded from NetworkManager
+(which GNOME enables), or its DHCP profile would take the port and leave it
+without `169.254.0.1`. Without that address the ArtNet traffic follows the
+default route out of the uplink and never reaches the controller, while the
+proxy keeps reporting healthy to the core.
 
 If the lights stay dark, check the link before the proxy:
 
 ```sh
-ip -br addr show enp2s0       # 169.254.0.1/16, UP
-ip route get 169.254.0.2      # must say "dev enp2s0"
+ip -br addr show lights       # 169.254.0.1/16, UP
+ip route get 169.254.0.2      # must say "dev lights"
 ping -c3 169.254.0.2
-sudo nix run nixpkgs#tcpdump -- -ni enp2s0 udp port 6454   # ~40 packets/s
+sudo nix run nixpkgs#tcpdump -- -ni lights udp port 6454   # ~40 packets/s
 ```
+
+The proxy sends about 40 ArtNet packets a second even when the core sends
+nothing. Whether frames arrive from the core shows with `LOG_LEVEL=DEBUG` in
+its secret, as `Received NN DMX packets since last log` lines.
 
 ## Spotify Connect
 
