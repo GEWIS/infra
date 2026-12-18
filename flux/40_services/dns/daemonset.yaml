@@ -21,7 +21,7 @@ spec:
           - 127.0.0.1
       containers:
         - name: coredns
-          image: registry.k8s.io/coredns/coredns:v1.14.6
+          image: registry.k8s.io/coredns/coredns:v1.15.0
           args:
             - -conf
             - /etc/coredns/Corefile
