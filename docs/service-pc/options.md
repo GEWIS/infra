@@ -131,7 +131,10 @@ things:
   crash in its first minute, is locked out: the module pins that key to
   `false` in the system dconf database. Without the lock the setting would
   persist in the session user's home on `/persist`, and every later boot would
-  come up in the overview with nothing placed.
+  come up in the overview with nothing placed. A GNOME session reads the dconf
+  profile once, when it starts, so a session that was already running when the
+  host switched to a generation with this lock still sees the old value until
+  it restarts.
 - *`no window with wm_class 'firefox-<name>' … saw: …`* — the extension
   answered, but nothing it listed matched. The `saw:` list is the set of
   classes Mutter actually reports; if Firefox is in there under another name,
