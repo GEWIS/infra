@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: libredb-studio
-      version: "0.1.120"
+      version: "0.1.129"
       sourceRef:
         kind: HelmRepository
         name: libredb
