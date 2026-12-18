@@ -3,7 +3,7 @@
   "description": "Shared renovate config for GEWIS GitOps repos. See https://gewis.github.io/infra/renovate/",
   "extends": ["config:recommended"],
   "ignorePaths": [],
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "minimumReleaseAge": "3 days",
   "flux": {
     "managerFilePatterns": ["/\\.ya?ml$/"]

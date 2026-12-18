@@ -23,10 +23,13 @@ repositories extend. Every setting in it has a reason:
   carry no version, so no version bump can ever move them. `pinDigests` is the
   only way Renovate can track them, and it then opens a pull request whenever
   the tag moves.
-- **Patch and digest updates merge automatically** — `platformAutomerge`
-  drives GitHub's native auto-merge. A patch bump and a floating tag that
-  moved are the smallest possible changes, and rolling one back in GitOps is
-  a `git revert`. Everything else opens a pull request a human merges.
+- **Patch and digest updates merge automatically** — Renovate merges them
+  itself once the checks pass, on its next run. `platformAutomerge` is off
+  because GitHub's native auto-merge ignores the ruleset bypass Renovate has
+  on `main` and would wait forever for a review. A patch bump and a floating
+  tag that moved are the smallest possible changes, and rolling one back in
+  GitOps is a `git revert`. Everything else opens a pull request a human
+  merges.
 - **Releases age for three days before Renovate proposes them** —
   `minimumReleaseAge` holds back any version published less than three days
   ago, in every repository and for every update type. Every merge reaches
