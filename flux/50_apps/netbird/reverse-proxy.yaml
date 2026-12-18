@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
         - name: proxy
-          image: netbirdio/reverse-proxy:0.78.2
+          image: netbirdio/reverse-proxy:0.85.1
           env:
             - name: NB_PROXY_DOMAIN
               value: proxy.gewis.nl
