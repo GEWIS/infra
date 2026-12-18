@@ -58,7 +58,7 @@ browsers are started straight onto a URL and never opened interactively.
 | `browsers.<name>.url` | `null` | URL to open. Exactly one of this or `urlFile` |
 | `browsers.<name>.urlFile` | `null` | File read at launch, for when the URL is itself a secret |
 | `browsers.<name>.kiosk` | `false` | Fullscreen once the window appears, by sending F11 until it takes |
-| `browsers.<name>.waitForUrl` | `true` | Poll the URL before starting, so a fast-booting PC does not land on an error page |
+| `browsers.<name>.waitForUrl` | `true` | Poll the URL in the unit's `ExecStartPre`, so a fast-booting PC does not land on an error page and placement only starts looking for the window once Firefox launches |
 | `browsers.<name>.waitTimeout` | `120` | Seconds to poll before starting anyway; `0` waits forever |
 
 Each browser is a separate Firefox instance with its own profile at
@@ -131,7 +131,10 @@ things:
   crash in its first minute, is locked out: the module pins that key to
   `false` in the system dconf database. Without the lock the setting would
   persist in the session user's home on `/persist`, and every later boot would
-  come up in the overview with nothing placed.
+  come up in the overview with nothing placed. A GNOME session reads the dconf
+  profile once, when it starts, so a session that was already running when the
+  host switched to a generation with this lock still sees the old value until
+  it restarts.
 - *`no window with wm_class 'firefox-<name>' … saw: …`* — the extension
   answered, but nothing it listed matched. The `saw:` list is the set of
   classes Mutter actually reports; if Firefox is in there under another name,

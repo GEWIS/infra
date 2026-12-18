@@ -13,7 +13,8 @@ let
 
   # ExecStartPost runs the placement and fullscreen helpers back to back, and
   # each may spend its whole budget, so the unit start timeout has to cover
-  # both or systemd kills a browser that is merely slow to paint.
+  # both or systemd kills a browser that is merely slow to paint. An
+  # ExecStartPre comes on top of this.
   startTimeoutSeconds =
     2 * placeTimeoutSeconds + fullscreenAttempts + toolbarNudges * toolbarNudgeSeconds + 30;
 
@@ -50,8 +51,9 @@ let
     windows="[]"
     listed=no
     for _ in $(seq 1 ${toString placeTimeoutSeconds}); do
-      if windows=$(shell_call List 2>/dev/null | "$jq" -r '.data[0]'); then
+      if listing=$(shell_call List 2>/dev/null); then
         listed=yes
+        windows=$(printf '%s' "$listing" | "$jq" -r '.data[0]')
         id=$(printf '%s' "$windows" | "$jq" -r --arg c "$class" "$select_id")
         [ -n "$id" ] && break
       fi
@@ -319,6 +321,8 @@ let
     {
       description,
       exec,
+      startPre ? null,
+      startPreSeconds ? 0,
       wmClass ? null,
       workspace ? null,
       monitor ? null,
@@ -332,25 +336,30 @@ let
       wantedBy = [ "graphical-session.target" ];
       unitConfig.ConditionUser = cfg.user;
       serviceConfig = {
+        ExecStartPre = lib.optional (startPre != null) startPre;
         ExecStart = exec;
         Restart = restart;
         RestartSec = 5;
-        TimeoutStartSec = startTimeoutSeconds;
+        TimeoutStartSec =
+          if startPreSeconds == null then "infinity" else startTimeoutSeconds + startPreSeconds;
         ExecStartPost =
-          lib.optional (workspace != null) "${placeScript} ${
-            lib.escapeShellArgs [
-              wmClass
-              "workspace"
-              (toString workspace)
-            ]
-          }"
-          ++ lib.optional (workspace == null && monitor != null) "${placeScript} ${
-            lib.escapeShellArgs [
-              wmClass
-              "monitor"
-              (toString monitor)
-            ]
-          }"
+          lib.optional (workspace != null)
+            "${placeScript} ${
+              lib.escapeShellArgs [
+                wmClass
+                "workspace"
+                (toString workspace)
+              ]
+            }"
+          ++
+            lib.optional (workspace == null && monitor != null)
+              "${placeScript} ${
+                lib.escapeShellArgs [
+                  wmClass
+                  "monitor"
+                  (toString monitor)
+                ]
+              }"
           ++ lib.optional fullscreen "${fullscreenScript} ${lib.escapeShellArg wmClass}";
       };
     };
