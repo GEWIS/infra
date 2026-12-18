@@ -343,20 +343,23 @@ let
         TimeoutStartSec =
           if startPreSeconds == null then "infinity" else startTimeoutSeconds + startPreSeconds;
         ExecStartPost =
-          lib.optional (workspace != null) "${placeScript} ${
-            lib.escapeShellArgs [
-              wmClass
-              "workspace"
-              (toString workspace)
-            ]
-          }"
-          ++ lib.optional (workspace == null && monitor != null) "${placeScript} ${
-            lib.escapeShellArgs [
-              wmClass
-              "monitor"
-              (toString monitor)
-            ]
-          }"
+          lib.optional (workspace != null)
+            "${placeScript} ${
+              lib.escapeShellArgs [
+                wmClass
+                "workspace"
+                (toString workspace)
+              ]
+            }"
+          ++
+            lib.optional (workspace == null && monitor != null)
+              "${placeScript} ${
+                lib.escapeShellArgs [
+                  wmClass
+                  "monitor"
+                  (toString monitor)
+                ]
+              }"
           ++ lib.optional fullscreen "${fullscreenScript} ${lib.escapeShellArg wmClass}";
       };
     };
