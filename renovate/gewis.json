@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared by every GEWIS GitOps repo. See https://gewis.github.io/infra/renovate/",
+  "description": "Shared renovate config for GEWIS GitOps repos. See https://gewis.github.io/infra/renovate/",
   "extends": ["config:recommended"],
   "ignorePaths": [],
   "platformAutomerge": true,
@@ -14,22 +14,21 @@
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
-      "description": "Images GEWIS builds are deployed by their own release pipelines",
+      "description": "Do not update our own packages",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["/(^|[./])gewis[./]/"],
       "enabled": false
     },
     {
-      "description": "A floating tag (alpine, latest) is tracked by its digest",
+      "description": "Track floating tags (alpine, latest) with their digest",
       "matchDatasources": ["docker"],
       "matchCurrentValue": "/^[a-z]+$/",
       "pinDigests": true
     },
     {
-      "description": "Patch bumps and floating-tag digest moves merge automatically; rolling back is a git revert",
+      "description": "Automerge patch and digest updates",
       "matchUpdateTypes": ["patch", "pinDigest", "digest"],
       "automerge": true
     }
   ]
 }
-
