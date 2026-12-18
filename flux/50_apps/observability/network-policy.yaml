@@ -1,17 +1,6 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: namespace-isolation
-  namespace: observability
-spec:
-  endpointSelector: {}
-  ingress:
-    - fromEndpoints:
-        - {}
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
   name: alloy-otlp
   namespace: observability
 spec:

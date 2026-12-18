@@ -18,7 +18,7 @@ DaemonSets or anything cluster-scoped.
 `k8s-apps` itself is applied without a ServiceAccount, so as cluster-admin. Merging to
 its `main` branch is how a person grants these rights, which is intentional.
 
-The ServiceAccount, Role, RoleBinding, quota, network policy and namespace label
+The ServiceAccount, Role, RoleBinding, quota and namespace label
 all come from the `components/app-namespace` component in `k8s-apps`, derived
 from the Namespace's name. See that repository's README.
 
@@ -70,8 +70,7 @@ means changing both repositories.
 
 ## Network
 
-Every app namespace also gets the `namespace-isolation` CiliumNetworkPolicy
-from the component: its pods accept connections only from their own namespace
-plus what the cluster admits everywhere. An app may add its own
-NetworkPolicies to admit more. See [network
-policies](network-policies.md).
+Kyverno gives every app namespace the `namespace-isolation` policy, so its pods
+accept connections only from their own namespace plus what the cluster admits
+everywhere. An app may add its own NetworkPolicies to admit more. See
+[network policies](network-policies.md).

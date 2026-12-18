@@ -86,6 +86,7 @@ nav:
       - App access: cluster/app-access.md
       - App namespaces: cluster/app-namespaces.md
       - Network policies: cluster/network-policies.md
+      - Kyverno: cluster/kyverno.md
       - Ingress (Traefik): cluster/traefik.md
       - Certificates: cluster/certificates.md
       - DNS: cluster/dns.md

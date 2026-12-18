@@ -1,13 +1,11 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: namespace-isolation
+  name: namespace-extra
   namespace: netbird
 spec:
   endpointSelector: {}
   ingress:
-    - fromEndpoints:
-        - {}
     - fromEntities:
         - world
       toPorts:
