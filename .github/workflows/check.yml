@@ -3,8 +3,22 @@ name: check
 on:
   push:
     branches: [main]
+    paths:
+      - flake.nix
+      - flake.lock
+      - nix/**
+      - .sops.yaml
+      - secrets/**
+      - .github/workflows/check.yml
   pull_request:
     branches: [main]
+    paths:
+      - flake.nix
+      - flake.lock
+      - nix/**
+      - .sops.yaml
+      - secrets/**
+      - .github/workflows/check.yml
 
 concurrency:
   group: check-${{ github.ref }}
@@ -27,17 +41,3 @@ jobs:
 
       - name: flake evaluates and every host builds a derivation
         run: nix flake check --print-build-logs
-
-  docs:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: cachix/install-nix-action@v32
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            accept-flake-config = true
-
-      - name: docs site builds
-        run: nix build --no-link --print-build-logs .#docs

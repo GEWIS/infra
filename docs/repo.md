@@ -136,8 +136,10 @@ merges. See [Renovate](renovate/index.md).
 
 ## Checks
 
-`nix flake check` is what CI runs: the sops-config sync, every host's
-evaluation, and the service-PC VM test. The individual checks:
+`nix flake check` is what CI runs when a change touches `flake.nix`,
+`flake.lock`, `nix/`, `.sops.yaml` or `secrets/`: the sops-config sync, every
+host's evaluation, and the service-PC VM test. The docs build runs on changes
+to `docs/`, `mkdocs.yml` or `nix/packages/docs.nix`. The individual checks:
 
 | Command | Checks |
 | --- | --- |
