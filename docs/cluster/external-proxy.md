@@ -31,7 +31,8 @@ The gewismail HTTPS backend has a self-signed certificate; `ServersTransport`
 | Route | Hostnames | Backend |
 | --- | --- | --- |
 | `gewis` | `gewis.nl`, `www.gewis.nl` (redirect to the apex), `images.gewis.nl` | gewiscontainer `9210`, `9211` |
-| `gewiscontainer` | `ivv`, `mail-api`, `wiki`, `gewiki`, `latex`, `pdf`, `supremum`, `inf`, `docker`, `pgadmin`, `analytics`, `analytics.test`, `xoa`, `planka`, `pkg`, `test` `.gewis.nl` | gewiscontainer, one port each |
+| `gewiscontainer` | `ivv`, `mail-api`, `wiki`, `gewiki`, `latex`, `pdf`, `supremum`, `inf`, `docker`, `pgadmin`, `analytics`, `analytics.test`, `xoa`, `planka`, `pkg` `.gewis.nl` | gewiscontainer, one port each |
+| `gewiscontainer-test` | `test.gewis.nl` | gewiscontainer `9200` |
 | `docker-registry` | `docker-registry.gewis.nl` and `<committee>.docker-registry.gewis.nl` | gewiscontainer `9101`–`9112` |
 | `gewismail` | `mail`, `webmail`, `lists` `.gewis.nl` | gewismail `443` (HTTPS), `8000` |
 | `gewisweb` | `phpmyadmin.gewis.nl` | gewisweb `8081` |
@@ -42,7 +43,8 @@ a request relayed by the WAF is refused. The Middleware checks the connecting
 address, which router02 passes through unchanged — see
 [Client addresses](traefik.md#client-addresses).
 
-None of the routes carries the external-dns annotation. Every hostname already
-has a record, pointing at the WAF, router02 or the host itself, which external-dns
-does not own; they all reach router02, which forwards `:443` here.
+Only `gewiscontainer-test` carries the external-dns annotation, targeting
+router02. Every other hostname already has a record, pointing at the WAF,
+router02 or the host itself, which external-dns does not own; they all reach
+router02, which forwards `:443` here.
 `mail.gewis.nl` resolves straight to gewismail, so it never passes either cluster.
