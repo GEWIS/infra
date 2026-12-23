@@ -20,9 +20,12 @@ The host joins the mesh with `dnsLabel = "xo"`. NetBird peers resolve
 until cutover. The LAN/VPN breakglass name `xoa.net.gewis.nl` is a Cloudflare
 A record for the host's DHCP-reserved address, deliberately outside the cluster
 resolver so it still resolves when the cluster is down.
-`xo-server` serves HTTP on port 80 and HTTPS on port 443 with a self-signed
-certificate covering both names, so clients that verify TLS need
-`XOA_INSECURE=true` or the certificate trusted. Root logs in with an SSH
+`xo-server` serves HTTP on port 80 and HTTPS on port 443 with a Let's Encrypt
+certificate issued through ACME DNS-01 against Cloudflare, covering both
+`xoa.gewis.nl` and `xoa.net.gewis.nl`. The Cloudflare API token is
+`cloudflare-dns-api-token` in `secrets/xo-01.yaml`; the ACME client waits for
+record propagation instead of querying authoritative nameservers, which campus
+blocks. Root logs in with an SSH
 certificate signed by OpenBao, or with the shared break-glass key in
 `nix/hosts/xo-01/break-glass.pub` when the CA is unreachable.
 

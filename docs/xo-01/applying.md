@@ -6,7 +6,11 @@
    private key as `TF_VAR_host_age_key` for `terraform/10_xo-01`. Regenerate
    `.sops.yaml` with `nix run .#sops-config` after changing recipients.
 2. A reusable NetBird setup key with *Allow extra DNS labels* enabled is stored
-   as `netbird-setupkey` in `secrets/xo-01.yaml`.
+   as `netbird-setupkey` in `secrets/xo-01.yaml`, and a Cloudflare API token
+   with `Zone:Read` and `DNS:Edit` on `gewis.nl` is stored as
+   `cloudflare-dns-api-token` for ACME DNS-01 certificate issuance. If Cloudflare
+   client IP filtering is enabled on the token, allow the host's public egress
+   address.
 3. The VM takes a `10.82.50.0/24` DHCP lease. Its MAC is fixed by Terraform and
    the host uses `dhcpV4Config.ClientIdentifier = "mac"`, so the lease is stable
    across reinstalls. After it boots, make that lease static on the MikroTik and

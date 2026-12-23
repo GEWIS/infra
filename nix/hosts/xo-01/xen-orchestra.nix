@@ -2,6 +2,7 @@
   lib,
   pkgs,
   inputs,
+  config,
   ...
 }:
 let
@@ -20,8 +21,8 @@ let
           }
           {
             port = 443;
-            cert = "/var/lib/xo-server/tls/cert.pem";
-            key = "/var/lib/xo-server/tls/key.pem";
+            cert = "/var/lib/acme/xoa.gewis.nl/fullchain.pem";
+            key = "/var/lib/acme/xoa.gewis.nl/key.pem";
           }
         ];
         mounts = {
@@ -47,20 +48,10 @@ let
       pkgs.lvm2
       pkgs.nfs-utils
       pkgs.ntfs3g
-      pkgs.openssl
       pkgs.util-linux
       libvhdi
     ];
     text = ''
-      install -d -m 0700 /var/lib/xo-server/tls
-      if [ ! -s /var/lib/xo-server/tls/cert.pem ] || [ ! -s /var/lib/xo-server/tls/key.pem ]; then
-        ${pkgs.openssl}/bin/openssl req -x509 -newkey rsa:2048 -nodes -days 825 \
-          -subj "/CN=xoa.gewis.nl" \
-          -addext "subjectAltName=DNS:xoa.gewis.nl,DNS:xoa.net.gewis.nl" \
-          -keyout /var/lib/xo-server/tls/key.pem \
-          -out /var/lib/xo-server/tls/cert.pem
-        chmod 0600 /var/lib/xo-server/tls/key.pem
-      fi
       export PATH="/run/wrappers/bin:$PATH"
       exec ${xoPackage}/bin/xo-server --nix-generation-config=${generationConfig}
     '';
@@ -76,6 +67,26 @@ in
     home = "/var/lib/xo-server";
     shell = "${pkgs.shadow}/bin/nologin";
     extraGroups = [ "fuse" ];
+  };
+
+  sops.secrets.cloudflare-dns-api-token = {
+    mode = "0400";
+    restartUnits = [ "acme-order-renew-xoa.gewis.nl.service" ];
+  };
+
+  security.acme = {
+    acceptTerms = true;
+    defaults.email = "cbc@gewis.nl";
+    certs."xoa.gewis.nl" = {
+      group = "xo";
+      extraDomainNames = [ "xoa.net.gewis.nl" ];
+      dnsProvider = "cloudflare";
+      credentialFiles = {
+        CLOUDFLARE_DNS_API_TOKEN_FILE = config.sops.secrets.cloudflare-dns-api-token.path;
+      };
+      extraLegoFlags = [ "--dns.propagation-wait=60s" ];
+      reloadServices = [ "xo-server.service" ];
+    };
   };
 
   services.redis.servers.xo = {
@@ -96,10 +107,14 @@ in
   systemd.services.xo-server = {
     description = "Xen Orchestra";
     wantedBy = [ "multi-user.target" ];
-    wants = [ "network-online.target" ];
+    wants = [
+      "network-online.target"
+      "acme-xoa.gewis.nl.service"
+    ];
     after = [
       "network-online.target"
       "redis-xo.service"
+      "acme-xoa.gewis.nl.service"
     ];
     requires = [ "redis-xo.service" ];
 
@@ -162,5 +177,8 @@ in
   ];
 
   boot.kernelModules = [ "fuse" ];
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+  ];
 }
