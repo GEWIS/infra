@@ -14,6 +14,7 @@ published as ciphertext, and private age keys are never committed.
 | `pcgewisd` | Service PC: SudoSOS POS on a touchscreen | nixos-anywhere, by hand | comin, polling `main` |
 | `pcgewisinfo` | Info-screen kiosk; also DHCP and print server for the booth LAN | nixos-anywhere, by hand | comin, polling `main` |
 | `s3-01` | SeaweedFS S3 object store, single node | OpenTofu + nixos-anywhere | `tofu apply` |
+| `xo-01` | Xen Orchestra management UI, built from source | OpenTofu + nixos-anywhere | `tofu apply` |
 | `talos-01`..`03` | 3-node Talos Kubernetes cluster | OpenTofu + Image Factory | `tofu apply` (talos root) |
 
 ## Layout
@@ -25,6 +26,7 @@ nix/hosts/<host>/      per-host configuration
 secrets/<host>.yaml    sops-encrypted secrets, one file per host
 terraform/modules/                shared modules (xcpng-vm, nixos-host)
 terraform/10_s3-01/               OpenTofu root: XCP-ng VM + nixos-anywhere (s3-01)
+terraform/10_xo-01/               OpenTofu root: XCP-ng VM + nixos-anywhere (xo-01)
 terraform/10_talos-hosts/         OpenTofu root: 3-node Talos cluster
 terraform/20_talos-bootstrap/     OpenTofu root: in-cluster bootstrap (Cilium, sealed-secrets, Flux Operator)
 terraform/30_flux/                stage marker: Flux reconciles flux/
@@ -174,9 +176,10 @@ including commits that only touch `s3-01`. Installing a new one is
 
 The rest lives under `terraform/`, each its own root with its own state, so an
 apply to one cannot touch another. `s3-01` — see [the s3-01 docs](s3-01/index.md)
-— is applied from `terraform/10_s3-01`; the Talos nodes — see [the talos
-docs](talos/index.md) — from `terraform/10_talos-hosts`, after a Talos template
-has been imported into Xen Orchestra once.
+— is applied from `terraform/10_s3-01`; `xo-01` — see [the xo-01
+docs](xo-01/index.md) — from `terraform/10_xo-01`; the Talos nodes — see [the
+talos docs](talos/index.md) — from `terraform/10_talos-hosts`, after a Talos
+template has been imported into Xen Orchestra once.
 
 OpenTofu state is remote, in Scaleway Object Storage, locked with native S3
 conditional writes and encrypted client-side. Every operator uses their own

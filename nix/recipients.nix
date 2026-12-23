@@ -40,5 +40,9 @@
     s3-01 = {
       key = "age1r9nz065avdtvrx2rqyq5lztf53dw8ds0uvkxkuw2zgvkqqx5e9js347zqu";
     };
+
+    xo-01 = {
+      key = "age154t6azq6hujqpcyd67r8g8gu0zav7h2gkupvt0cuhtumnq8rccaqrzms3a";
+    };
   };
 }

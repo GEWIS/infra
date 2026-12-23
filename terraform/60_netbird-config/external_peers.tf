@@ -40,6 +40,7 @@ locals {
   gewisvdesktop  = "GEWISvDesktop"
   gewisweb       = "gewisweb"
   s3-01          = "s3-01"
+  xo-01          = "xo-01"
 
   all_peers = concat(local.room_pcs, local.service_pcs, local.domain_controllers, local.swarm, [
     local.gewisapp01,
@@ -51,7 +52,8 @@ locals {
     local.gewissecurity2,
     local.gewisvdesktop,
     local.gewisweb,
-    local.s3-01
+    local.s3-01,
+    local.xo-01
   ])
 
   peer_ids = { for name, peer in data.netbird_peer.peers : name => peer.id }
