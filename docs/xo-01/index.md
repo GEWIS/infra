@@ -16,10 +16,10 @@ files. Redis persists to `/var/lib/redis-xo`.
 
 The host joins the mesh with `dnsLabel = "xo"`. NetBird peers resolve
 `xoa.gewis.nl` to it through the private CNAME in
-`terraform/60_netbird-config/dns.tf`; public DNS keeps the old Traefik route
-until cutover. The LAN/VPN breakglass name `xoa.net.gewis.nl` is a Cloudflare
-A record for the host's DHCP-reserved address, deliberately outside the cluster
-resolver so it still resolves when the cluster is down. Terraform fixes the MAC
+`terraform/60_netbird-config/dns.tf`. The LAN/VPN breakglass name
+`xoa.net.gewis.nl` is a Cloudflare A record for the host's DHCP-reserved address,
+deliberately outside the cluster resolver so it still resolves when the cluster
+is down. Terraform fixes the MAC
 at `00:16:3e:5e:a1:02`; the MikroTik reserves a `10.82.50.0/24` lease for it and
 the host identifies by MAC (`dhcpV4Config.ClientIdentifier = "mac"`).
 NetBird peers use `https://xoa.gewis.nl`; LAN and router-VPN clients use

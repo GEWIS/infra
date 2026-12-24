@@ -15,8 +15,8 @@ repositories extend. Every setting in it has a reason:
   the `*/test/*` files once `ignorePaths` is cleared. The sops-encrypted
   `secrets/*.yaml` parse to no Kubernetes documents and are skipped harmlessly.
 - **GEWIS images excluded** — the pattern `/(^|[./])gewis[./]/` matches
-  `ghcr.io/gewis/…`, `registry.net.gewis.nl/…` and
-  `abc.docker-registry.gewis.nl/…` without copying any hostname: those images
+  `ghcr.io/gewis/…` and `registry.net.gewis.nl/…` without copying any
+  hostname: those images
   are deployed by `gewis-deployments[bot]` or by maintainers, and Renovate must
   leave them alone.
 - **Floating tags pinned to a digest** — `alpine`, `latest` and `nonroot`

@@ -2,9 +2,9 @@
 
 `config-apply` and `bootstrap` connect **directly to node IPs** on
 `10.82.50.0/24:50000`, so they must run from a host with a real route to that
-subnet — the on-site LAN or the VPN. VM create and destroy go through the public
-`xoa.gewis.nl` API and work from anywhere. Before an apply that includes the node
-steps, confirm the route with a single probe that actually returns:
+subnet — the on-site LAN or the VPN. VM create and destroy go through the
+`xoa.gewis.nl` API, which requires a NetBird peer. Before an apply that includes
+the node steps, confirm the route with a single probe that actually returns:
 
 ```sh
 talosctl -n 10.82.50.101 get disks --insecure
