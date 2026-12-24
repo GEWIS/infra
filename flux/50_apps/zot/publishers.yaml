@@ -49,10 +49,6 @@ data:
         workflow: release.yml
         paths:
           - pdf-generator
-      - repository: gewis/plankapi
-        workflow: semantic-release.yml
-        paths:
-          - plankapi
       - repository: gewis/pwned-passwords-bloom-api
         workflow: release.yml
         paths:
