@@ -30,6 +30,7 @@ cluster](talos/index.md). What runs inside it:
 | [pcgewisd](pcgewisd/index.md) | Service PC: SudoSOS POS on a touchscreen |
 | [pcgewisinfo](pcgewisinfo/index.md) | Info-screen kiosk; DHCP and print server for the booth LAN |
 | [s3-01](s3-01/index.md) | SeaweedFS S3 object store, single node |
+| [xo-01](xo-01/index.md) | Xen Orchestra management UI, built from source |
 
 What the five service PCs share, and how to install another, is
 [Service PCs](service-pc/index.md).

@@ -13,9 +13,9 @@ certificate is simply refused.
 | `ssh-sign-admin` on the OIDC role `authentik` | `terraform/50_authentik-config` — see [OpenBao](../cluster/openbao.md#people-log-in-through-authentik) |
 | hosts trusting the CA | `nix/modules/ssh-user-ca.nix`, `gewis.sshUserCa.enable` |
 
-Only **s3-01** enables it so far. The service PCs run NetBird's own SSH server, see
-[NetBird](signing.md#over-the-mesh-or-the-lan) for why that needs thought first.
-Talos nodes have no SSH at all.
+**s3-01** and **xo-01** enable it so far. The service PCs run NetBird's own SSH
+server, see [NetBird](signing.md#over-the-mesh-or-the-lan) for why that needs
+thought first. Talos nodes have no SSH at all.
 
 The certificate names the **account** — `root` or `cbc` — and its key ID names the
 **person**, `oidc-<username>`, which sshd logs on every login. That is enough while
@@ -24,7 +24,8 @@ would mean switching to principals that each host maps to its accounts through
 `AuthorizedPrincipalsFile`.
 
 The other ways in stay: the break-glass key in root's `authorized_keys` on
-s3-01 (see [s3-01](../s3-01/index.md)) and the `cbc` password on the service PCs.
+s3-01 (see [s3-01](../s3-01/index.md)) and xo-01 (see
+[xo-01](../xo-01/index.md)) and the `cbc` password on the service PCs.
 
 - [The CA and the role](ca.md)
 - [Hosts](hosts.md)

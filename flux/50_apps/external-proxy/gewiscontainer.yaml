@@ -44,9 +44,6 @@ spec:
     - name: analytics-test
       port: 9202
       targetPort: 9202
-    - name: xoa
-      port: 9405
-      targetPort: 9405
     - name: planka
       port: 9825
       targetPort: 9825
@@ -129,9 +126,6 @@ ports:
     protocol: TCP
   - name: analytics-test
     port: 9202
-    protocol: TCP
-  - name: xoa
-    port: 9405
     protocol: TCP
   - name: planka
     port: 9825
@@ -236,13 +230,6 @@ spec:
       services:
         - name: gewiscontainer-lan
           port: 9202
-    - kind: Rule
-      match: Host(`xoa.gewis.nl`)
-      middlewares:
-        - name: tue-only
-      services:
-        - name: gewiscontainer-lan
-          port: 9405
     - kind: Rule
       match: Host(`planka.gewis.nl`)
       middlewares:

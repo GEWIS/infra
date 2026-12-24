@@ -31,12 +31,16 @@ The gewismail HTTPS backend has a self-signed certificate; `ServersTransport`
 | Route | Hostnames | Backend |
 | --- | --- | --- |
 | `gewis` | `gewis.nl`, `www.gewis.nl` (redirect to the apex), `images.gewis.nl` | gewiscontainer `9210`, `9211` |
-| `gewiscontainer` | `ivv`, `mail-api`, `wiki`, `gewiki`, `latex`, `pdf`, `supremum`, `inf`, `docker`, `pgadmin`, `analytics`, `analytics.test`, `xoa`, `planka`, `pkg`, `test` `.gewis.nl` | gewiscontainer, one port each |
+| `gewiscontainer` | `ivv`, `mail-api`, `wiki`, `gewiki`, `latex`, `pdf`, `supremum`, `inf`, `docker`, `pgadmin`, `analytics`, `analytics.test`, `planka`, `pkg`, `test` `.gewis.nl` | gewiscontainer, one port each |
 | `docker-registry` | `docker-registry.gewis.nl` and `<committee>.docker-registry.gewis.nl` | gewiscontainer `9101`–`9112` |
 | `gewismail` | `mail`, `webmail`, `lists` `.gewis.nl` | gewismail `443` (HTTPS), `8000` |
 | `gewisweb` | `phpmyadmin.gewis.nl` | gewisweb `8081` |
 
-`pgadmin`, `xoa` and `phpmyadmin` carry the `tue-only` Middleware: the TU/e range
+Over NetBird, `xoa.gewis.nl` resolves to xo-01 through the private record in
+`terraform/60_netbird-config/dns.tf`; the public name has no route here. The
+direct LAN/VPN entry is `xoa.net.gewis.nl`, see [xo-01](../xo-01/index.md).
+
+`pgadmin` and `phpmyadmin` carry the `tue-only` Middleware: the TU/e range
 and `100.64.0.0/10`, minus the WAF's `131.155.10.0/27` and `131.155.10.128/27`, so
 a request relayed by the WAF is refused. The Middleware checks the connecting
 address, which router02 passes through unchanged — see

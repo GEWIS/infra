@@ -61,8 +61,9 @@ the same change:
   that describes them. Search `docs/` for the old value before you assume it is
   only in one place.
 - Removed something → delete its page and its `nav:` entry.
-- Docs describe the state of the repository — the end result, not the steps
-  taken to get there: no command lists, no order of operations.
+- Docs describe the desired state of the infrastructure, not how to get there:
+  the end result, not the steps taken to reach it; no command lists, no order of
+  operations, no procedural instructions.
 - `docs/service-pc/options.md` is a hand-written table of `gewis.servicePc`
   options and is edited alongside `nix/modules/service-pc/options.nix`.
 

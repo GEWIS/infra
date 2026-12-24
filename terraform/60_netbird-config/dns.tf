@@ -101,3 +101,11 @@ resource "netbird_dns_record" "gewismgmt" {
   content = "gewismgmt.net.nb.gewis.nl"
   ttl     = 300
 }
+
+resource "netbird_dns_record" "xoa" {
+  zone_id = netbird_dns_zone.gewis-zone.id
+  name    = "xoa.gewis.nl"
+  type    = "CNAME"
+  content = "xo.net.nb.gewis.nl"
+  ttl     = 300
+}

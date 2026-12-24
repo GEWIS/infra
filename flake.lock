@@ -168,6 +168,24 @@
         "type": "github"
       }
     },
+    "libvhdi-nixpkg": {
+      "inputs": {
+        "nixpkgs": [
+          "xo-nixpkg",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796513018,
+        "narHash": "sha256-RJRy2EpguUIHwNik5rtmD+ewwOKbTjaLL/hA14BrmUw=",
+        "type": "tarball",
+        "url": "https://github.com/closure-labs/libvhdi-nixpkg/archive/510a0065c6b09502f17de14eab8dbe8b3303757441160f5d5e837679e7d41d01.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/closure-labs/libvhdi-nixpkg/archive/510a0065c6b09502f17de14eab8dbe8b3303757441160f5d5e837679e7d41d01.tar.gz"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1770107345,
@@ -248,6 +266,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_xo": {
+      "locked": {
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "aurora-audio-player": "aurora-audio-player",
@@ -257,7 +291,8 @@
         "geprint": "geprint",
         "impermanence": "impermanence",
         "nixpkgs": "nixpkgs_5",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "xo-nixpkg": "xo-nixpkg"
       }
     },
     "rust-overlay": {
@@ -313,6 +348,23 @@
         "type": "github"
       }
     },
+    "tack-source": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795748364,
+        "narHash": "sha256-iRVnAKvQh5vC76QppovlxTklJf98EA+GYEY91loasy4=",
+        "owner": "manic-systems",
+        "repo": "tack",
+        "rev": "673997981720feebb3870645932b6cfe6657db9f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "tack",
+        "rev": "673997981720feebb3870645932b6cfe6657db9f",
+        "type": "github"
+      }
+    },
     "treefmt-nix": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -328,6 +380,80 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "xo-latest": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796054465,
+        "narHash": "sha256-CYcr8FkqVL0JHgb7AQC+OPusYRAnPWaugAo6nMyr2sk=",
+        "owner": "vatesfr",
+        "repo": "xen-orchestra",
+        "rev": "ed86fbec1730ed7a1668e695f9649f117b6aa9e0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vatesfr",
+        "repo": "xen-orchestra",
+        "rev": "ed86fbec1730ed7a1668e695f9649f117b6aa9e0",
+        "type": "github"
+      }
+    },
+    "xo-nixpkg": {
+      "inputs": {
+        "libvhdi-nixpkg": "libvhdi-nixpkg",
+        "nixpkgs": "nixpkgs_xo",
+        "tack-source": "tack-source",
+        "xo-latest": "xo-latest",
+        "xo-rolling": "xo-rolling",
+        "xo-stable": "xo-stable"
+      },
+      "locked": {
+        "lastModified": 1796658132,
+        "narHash": "sha256-a9GhLfgv42XudfR0tW6S2KU4Nu2HBX9m8Vag6t7Og6k=",
+        "owner": "closure-labs",
+        "repo": "xo-nixpkg",
+        "rev": "b7e3ed25496035880b82e0c4acd3685d37c5de63",
+        "type": "github"
+      },
+      "original": {
+        "owner": "closure-labs",
+        "repo": "xo-nixpkg",
+        "type": "github"
+      }
+    },
+    "xo-rolling": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796405416,
+        "narHash": "sha256-P+LRj5Z7PI5Ln8bcJoqhkRqGdJtR1E1fCyw4MOtgQ2c=",
+        "owner": "vatesfr",
+        "repo": "xen-orchestra",
+        "rev": "7c91201a13e370cfeea283b3ed73b0af0d22f4a1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vatesfr",
+        "repo": "xen-orchestra",
+        "rev": "7c91201a13e370cfeea283b3ed73b0af0d22f4a1",
+        "type": "github"
+      }
+    },
+    "xo-stable": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796054465,
+        "narHash": "sha256-CYcr8FkqVL0JHgb7AQC+OPusYRAnPWaugAo6nMyr2sk=",
+        "owner": "vatesfr",
+        "repo": "xen-orchestra",
+        "rev": "ed86fbec1730ed7a1668e695f9649f117b6aa9e0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vatesfr",
+        "repo": "xen-orchestra",
+        "rev": "ed86fbec1730ed7a1668e695f9649f117b6aa9e0",
         "type": "github"
       }
     }

@@ -12,6 +12,7 @@ keys:
     - &pcgewisd age1xjny3erjq38f8p0yu29ag6dsgpk9y4wduhahqv3vf2uapa60gs3qxm3e06
     - &pcgewisinfo age1hde6y6ee9g0pnvgdluxjj6xq4plrsdq8f7mf4yv6xn465ucpw3hq47heg0
     - &s3_01 age1r9nz065avdtvrx2rqyq5lztf53dw8ds0uvkxkuw2zgvkqqx5e9js347zqu
+    - &xo_01 age154t6azq6hujqpcyd67r8g8gu0zav7h2gkupvt0cuhtumnq8rccaqrzms3a
 
 creation_rules:
   - path_regex: secrets/tofu\.yaml$
@@ -83,3 +84,12 @@ creation_rules:
           - *admin_ruben
           - *admin_victor
           - *s3_01
+  - path_regex: secrets/xo-01\.yaml$
+    key_groups:
+      - age:
+          - *admin_jan
+          - *admin_lars
+          - *admin_luuk
+          - *admin_ruben
+          - *admin_victor
+          - *xo_01

@@ -196,3 +196,5 @@ nav:
           - Disks: s3-01/disks.md
           - SeaweedFS: s3-01/seaweedfs.md
           - Gotchas: s3-01/gotchas.md
+      - xo-01:
+          - Overview: xo-01/index.md

@@ -1,6 +1,13 @@
 {
   description = "GEWIS CBC infrastructure";
 
+  nixConfig = {
+    extra-substituters = [ "https://xen-orchestra-ce.cachix.org" ];
+    extra-trusted-public-keys = [
+      "xen-orchestra-ce.cachix.org-1:WAOajkFLXWTaFiwMbLidlGa5kWB7Icu29eJnYbeMG7E="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -32,6 +39,8 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    xo-nixpkg.url = "github:closure-labs/xo-nixpkg";
   };
 
   outputs =
@@ -74,6 +83,8 @@
     {
       nixosConfigurations = {
         s3-01 = host "s3-01" [ ];
+
+        xo-01 = host "xo-01" [ ];
 
         pcgewisa = host "pcgewisa" [ ];
 
