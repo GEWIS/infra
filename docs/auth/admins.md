@@ -1,9 +1,10 @@
 # Admin accounts
 
 An admin account is an extra authentik account that belongs to a person:
-`a<member number>` (`m10253` gets `a10253`), with the owner's name and email
-address but its own
-password and second factor. `terraform/50_authentik-config/admins.yaml` says
+`a<member number>` (`m10253` gets `a10253`), with the owner's name but its own
+password and second factor. Its address `a10253@gewis.nl` only identifies it to
+applications; there is no mailbox behind it.
+`terraform/50_authentik-config/admins.yaml` says
 where they come from:
 
 ```yaml
@@ -17,8 +18,8 @@ roles: [viewer]     # authentik roles on the cbcadmin group
 Every active member of `source` gets `a<member number>`, on path `admins`
 with the attribute `admin_owner`. A member of a subgroup who is not in `source`
 itself gets none. Someone who leaves `source` loses the account, with its
-password and second-factor devices; someone who comes back gets a new one and a
-new invitation. A missing or empty source group means no admin accounts, and
+password and second-factor devices; someone who comes back gets a new one and
+sets it up again. A missing or empty source group means no admin accounts, and
 the rest of the root keeps applying.
 
 ## Which groups an account is in
@@ -37,11 +38,27 @@ The plan fails when `source` is an access group, `terraform` or
 `authentik Admins`, when `groups` is not lowercase words joined by dashes or starts with `access-`,
 when a role is unknown, and when a member's username is not `m<member number>`.
 
-## The invitation
+## Setting the password
 
-When OpenTofu creates an account, `restful_operation.admin_invitation` calls
-authentik's `recovery_email` API once, with the `gewis-account-email` stage and
-a link valid for three days. authentik mails the owner a link to
-`gewis-recovery`, where they set up a second factor and a password — see
-[Logging in](login.md). Later runs send nothing; a recreated account has a new
-ID and gets a new email.
+The owner sets it from their own member account. **Set admin password** is a
+tile in authentik's application overview that only members with an admin
+account see; it opens `gewis-admin-password`, declared in `admin-password.tf`:
+
+1. the owner's own password and second factor, again;
+2. the admin account's second factor, or setting one up when it has none;
+3. a new password of at least 16 characters that is not easy to guess.
+
+The browser is then logged in as the admin account. The same tile resets a
+forgotten password. From then on the admin account logs in on the normal login
+page, with its own username, password and second factor — see
+[Logging in](login.md).
+
+An admin account that has lost its second factor cannot be reset this way.
+Replacing `authentik_user.admin["a<member number>"]` recreates it without a
+password or second factor. Until an admin account is set up, whoever is logged
+in as its owner can set it up.
+
+A policy changes the user halfway through the flow, and authentik skips a stage
+whose policy fails. Every stage after the change therefore checks that the flow
+is on the owner's admin account, and the password stage and later ones that this
+account has a second factor.

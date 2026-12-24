@@ -13,9 +13,10 @@ and the `.tf` files only derive resources from it:
 | `proxy.tf` | proxy providers and the `cbc` outpost |
 | `credentials.tf` | client credentials in OpenBao for apps that run in the cluster |
 | `groups.tf` | access groups, the parent links of radix groups, the `viewer` role |
-| `admins.tf` | admin accounts, their groups and invitation emails — see [Admin accounts](admins.md) |
+| `admins.tf` | admin accounts and their groups — see [Admin accounts](admins.md) |
+| `admin-password.tf` | the flow and tile that set an admin account's password — see [Admin accounts](admins.md#setting-the-password) |
 | `scim.tf` | the SCIM source radix pushes to — see [Radix](radix.md) |
-| `flows.tf` | the brand, its login, set-password and forgot-password flows — see [Logging in](login.md) |
+| `flows.tf` | the brand, its login and forgot-password flows — see [Logging in](login.md) |
 | `openbao.tf` | OpenBao's own OIDC auth method |
 
 The root is applied by hand from its directory, whose `.envrc` exports the

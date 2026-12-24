@@ -17,11 +17,26 @@ resource "authentik_property_mapping_source_scim" "radix_groups_only" {
   EOT
 }
 
+resource "authentik_property_mapping_source_scim" "personal_email" {
+  name       = "radix: personal address as upn"
+  expression = <<-EOT
+    addresses = {email.get("type"): email.get("value") or "" for email in data.get("emails") or []}
+    association_domain = addresses.get("work", "").rpartition("@")[2].lower()
+    personal = addresses.get("home", "")
+    if personal.lower().endswith(f"@{association_domain}"):
+        personal = ""
+    return {"attributes": {"upn": personal or None}}
+  EOT
+}
+
 resource "authentik_source_scim" "radix" {
   name = "radix"
   slug = "radix"
 
-  property_mappings       = [authentik_property_mapping_source_scim.member_number_only.id]
+  property_mappings = [
+    authentik_property_mapping_source_scim.member_number_only.id,
+    authentik_property_mapping_source_scim.personal_email.id,
+  ]
   property_mappings_group = [authentik_property_mapping_source_scim.radix_groups_only.id]
 }
 

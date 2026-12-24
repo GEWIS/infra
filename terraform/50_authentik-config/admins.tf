@@ -17,6 +17,7 @@ locals {
   admins = yamldecode(file("${path.module}/admins.yaml"))
 
   admin_subgroup_prefix = "${local.admins.groups}-"
+  admin_user_path       = "admins"
 
   admin_roles = {
     viewer = authentik_rbac_role.viewer.id
@@ -62,8 +63,8 @@ resource "authentik_user" "admin" {
 
   username = each.key
   name     = each.value.name
-  email    = each.value.email
-  path     = "admins"
+  email    = "${each.key}@${split("@", each.value.email)[1]}"
+  path     = local.admin_user_path
 
   attributes = jsonencode({
     admin_owner = each.value.username
@@ -79,20 +80,5 @@ resource "authentik_user" "admin" {
       condition     = can(regex(local.radix_username_pattern, each.value.username))
       error_message = "${local.admins.source}: member ${each.value.username} is not m<member number>, so it cannot get an admin account."
     }
-  }
-}
-
-resource "restful_operation" "admin_invitation" {
-  for_each = authentik_user.admin
-
-  path   = "/api/v3/core/users/${each.value.id}/recovery_email/"
-  method = "POST"
-  body = {
-    email_stage    = authentik_stage_email.account.id
-    token_duration = "days=3"
-  }
-
-  lifecycle {
-    ignore_changes = [body]
   }
 }

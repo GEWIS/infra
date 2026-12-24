@@ -15,6 +15,12 @@ and token are in OpenBao at `authentik/radix/scim`.
 | group | `displayName` | a name fixed by radix: `BODY_<abbr>` with `_ChairSecretary`, function and custom groups under it (e.g. `BODY_CBC_Chair`), and `BOARD_*`, `MEMBER_*`, `GROUP_*`, `MEMBERS`, `GRADUATES`, `EVERYONE`, `KEYHOLDERS` |
 | group | `members` | the SCIM IDs of its users |
 
+The primary address becomes the user's `email`, and the `home` address the
+attribute `upn`, which people can log in with and which receives password
+resets — see [Logging in](login.md). A `home` address on the same domain as the
+primary one is left out: it is a mailbox behind this login, and may be another
+member's.
+
 Members leave a group through `PATCH` with a `remove` operation. A full `PUT`
 with an empty member list leaves the members in place, because authentik only
 replaces members when the list is non-empty. OpenTofu never writes the members
