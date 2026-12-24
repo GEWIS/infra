@@ -138,10 +138,10 @@ merges. See [Renovate](renovate/index.md).
 
 ## Checks
 
-`nix flake check` is what CI runs when a change touches `flake.nix`,
-`flake.lock`, `nix/`, `.sops.yaml` or `secrets/`: the sops-config sync, every
-host's evaluation, and the service-PC VM test. The docs build runs on changes
-to `docs/`, `mkdocs.yml` or `nix/packages/docs.nix`. The individual checks:
+Two checks must pass on every pull request. `flake` is `nix flake check`: the
+sops-config sync, every host's evaluation, and the service-PC VM test. It is
+skipped, which counts as passed, when no Nix files or secrets change. `docs` is
+the docs build and always runs. The individual checks:
 
 | Command | Checks |
 | --- | --- |

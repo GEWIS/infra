@@ -3,29 +3,39 @@ name: check
 on:
   push:
     branches: [main]
-    paths:
-      - flake.nix
-      - flake.lock
-      - nix/**
-      - .sops.yaml
-      - secrets/**
-      - .github/workflows/check.yml
   pull_request:
     branches: [main]
-    paths:
-      - flake.nix
-      - flake.lock
-      - nix/**
-      - .sops.yaml
-      - secrets/**
-      - .github/workflows/check.yml
 
 concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      flake: ${{ steps.filter.outputs.flake }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            flake:
+              - flake.nix
+              - flake.lock
+              - nix/**
+              - .sops.yaml
+              - secrets/**
+              - .github/workflows/check.yml
+
   flake:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.flake != 'false' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
