@@ -3,6 +3,8 @@ locals {
 
   reserved_group_names = ["terraform", "authentik Admins"]
 
+  radix_username_pattern = "^m[0-9]+$"
+
   authentik_host = regex("^https?://([^/:]+)", var.authentik_url)[0]
 
   app_files = {

@@ -29,7 +29,7 @@ locals {
 
   admin_accounts = {
     for owner in try(local.admin_source_groups[local.admins.source].users_obj, []) :
-    "a${owner.username}" => owner if owner.is_active
+    "a${trimprefix(owner.username, "m")}" => owner if owner.is_active
   }
 
   admin_groups = merge(
@@ -76,8 +76,8 @@ resource "authentik_user" "admin" {
 
   lifecycle {
     precondition {
-      condition     = can(regex("^[0-9]+$", each.value.username))
-      error_message = "${local.admins.source}: member ${each.value.username} has no member number as username, so it cannot get an admin account."
+      condition     = can(regex(local.radix_username_pattern, each.value.username))
+      error_message = "${local.admins.source}: member ${each.value.username} is not m<member number>, so it cannot get an admin account."
     }
   }
 }

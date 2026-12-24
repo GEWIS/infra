@@ -1,8 +1,8 @@
 resource "authentik_property_mapping_source_scim" "member_number_only" {
-  name       = "radix: users are member numbers"
+  name       = "radix: users are m<member number>"
   expression = <<-EOT
-    if not regex_match(properties.get("username", ""), "^[0-9]+$"):
-        raise ValueError(f"radix may only push users whose userName is a member number, not {properties.get('username')!r}")
+    if not regex_match(properties.get("username", ""), ${jsonencode(local.radix_username_pattern)}):
+        raise ValueError(f"radix may only push users whose userName is m<member number>, not {properties.get('username')!r}")
     return None
   EOT
 }

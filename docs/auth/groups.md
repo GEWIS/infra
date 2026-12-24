@@ -3,11 +3,11 @@
 Every group in authentik is one of three kinds. OpenTofu owns the admin and
 access groups and recognises them by name; every other group belongs to radix,
 whose names follow no fixed scheme. OpenTofu's names are lowercase, so a name
-like `BODY_CBC_INFRA` reads as radix's and `cbcadmin-infra` as OpenTofu's.
+like `BODY_CBC_Chair` reads as radix's and `cbcadmin-infra` as OpenTofu's.
 
 | Kind | Name | Owner | Members |
 | --- | --- | --- | --- |
-| radix | whatever radix names it, e.g. `BODY_CBC`, `BODY_CBC_INFRA` | radix, over SCIM | people |
+| radix | whatever radix names it, e.g. `BODY_CBC`, `BODY_CBC_Chair` | radix, over SCIM | people |
 | admin | `cbcadmin` and its subgroups, e.g. `cbcadmin-infra` | `terraform/50_authentik-config` | admin accounts |
 | access | `access-<app>[-<scope>]-<level>`, e.g. `access-cbc-longhorn-admin` | `terraform/50_authentik-config` | groups |
 
@@ -35,7 +35,7 @@ Grafana still takes its organizations from the Keycloak client roles
 ## Admin groups follow radix
 
 Every subgroup radix pushes under `BODY_CBC` becomes an admin group:
-`BODY_CBC_INFRA` becomes `cbcadmin-infra`, holding the a-accounts of its
+`BODY_CBC_Infra` becomes `cbcadmin-infra`, holding the a-accounts of its
 members — see [Admin accounts](admins.md). Nobody lists teams by
 hand. An admin group that an app's `access` names exists even when its
 subgroup is gone, without members, so a deleted subgroup never stops a plan.

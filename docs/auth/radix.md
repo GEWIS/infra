@@ -8,11 +8,11 @@ and token are in OpenBao at `authentik/radix/scim`.
 
 | Object | Field | Value |
 | --- | --- | --- |
-| user | `userName` | the member number, digits only |
+| user | `userName` | `m<member number>`, e.g. `m10253` |
 | user | `displayName`, `name.formatted` | the member's name |
-| user | `emails` | one primary address |
+| user | `emails` | the alias `m<member number>@…` as primary (`work`), the private address as `home` |
 | user | `active` | `false` for a member who left |
-| group | `displayName` | any name, e.g. `BODY_CBC`; subgroups extend it with `_`, e.g. `BODY_CBC_INFRA` |
+| group | `displayName` | a name fixed by radix: `BODY_<abbr>` with `_ChairSecretary`, function and custom groups under it (e.g. `BODY_CBC_Chair`), and `BOARD_*`, `MEMBER_*`, `GROUP_*`, `MEMBERS`, `GRADUATES`, `EVERYONE`, `KEYHOLDERS` |
 | group | `members` | the SCIM IDs of its users |
 
 Members leave a group through `PATCH` with a `remove` operation. A full `PUT`
@@ -24,7 +24,7 @@ of a radix group — see [Groups](groups.md).
 
 A SCIM push for a username or group name that already exists takes over that
 object. Two property mappings on the source therefore refuse, with an error,
-every user whose `userName` is not a member number and every group with a name
+every user whose `userName` is not `m<member number>` and every group with a name
 OpenTofu owns: `access-*`, `cbcadmin` and `cbcadmin-*`, `terraform` and
 `authentik Admins`. Without them, the token could take over
 `terraform`, an admin account such as `a10253`, or a group such as

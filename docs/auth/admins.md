@@ -1,7 +1,8 @@
 # Admin accounts
 
 An admin account is an extra authentik account that belongs to a person:
-`a<member number>`, with the owner's name and email address but its own
+`a<member number>` (`m10253` gets `a10253`), with the owner's name and email
+address but its own
 password and second factor. `terraform/50_authentik-config/admins.yaml` says
 where they come from:
 
@@ -23,11 +24,10 @@ the rest of the root keeps applying.
 ## Which groups an account is in
 
 `cbcadmin` holds every admin account and carries `roles` — `viewer` is the
-read-only admin interface. Every subgroup `BODY_CBC_<NAME>` radix pushes
+read-only admin interface. Every subgroup `BODY_CBC_<Name>` radix pushes
 becomes `cbcadmin-<name>` with the accounts of its members, lowercased with
-`_` turned into `-`; deeper names carry over, `BODY_CBC_INFRA_BACKUP` becomes
-`cbcadmin-infra-backup`. Access groups
-take these groups as members — see [Groups](groups.md).
+`_` turned into `-`: `BODY_CBC_ChairSecretary` becomes
+`cbcadmin-chairsecretary`. Access groups take these groups as members — see [Groups](groups.md).
 
 The members come from one `authentik_groups` lookup, searching for the source
 name and keeping only the source and names that start with `<source>_`. A
@@ -35,7 +35,7 @@ missing group gives an empty result rather than an error.
 
 The plan fails when `source` is an access group, `terraform` or
 `authentik Admins`, when `groups` is not lowercase words joined by dashes or starts with `access-`,
-when a role is unknown, and when a member's username is not a member number.
+when a role is unknown, and when a member's username is not `m<member number>`.
 
 ## The invitation
 
