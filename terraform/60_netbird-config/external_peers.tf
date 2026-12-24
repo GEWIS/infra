@@ -34,6 +34,7 @@ locals {
   gewisfiles01   = "GEWISFILES01"
   gewismgmt      = "GEWISMGMT"
   gewisbackup    = "GEWISBACKUP"
+  gewiscontainer = "gewiscontainer"
   gewismail      = "gewismail"
   gewissecurity2 = "GEWISSECURITY2"
   gewisvdesktop  = "GEWISvDesktop"
@@ -46,6 +47,7 @@ locals {
     local.gewisfiles01,
     local.gewismgmt,
     local.gewisbackup,
+    local.gewiscontainer,
     local.gewismail,
     local.gewissecurity2,
     local.gewisvdesktop,
