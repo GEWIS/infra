@@ -41,39 +41,6 @@ spec:
     - name: analytics-test
       port: 9202
       targetPort: 9202
-    - name: planka
-      port: 9825
-      targetPort: 9825
-    - name: pkg
-      port: 9001
-      targetPort: 9001
-    - name: registry
-      port: 9101
-      targetPort: 9101
-    - name: registry-abc
-      port: 9102
-      targetPort: 9102
-    - name: registry-board
-      port: 9103
-      targetPort: 9103
-    - name: registry-cbc
-      port: 9104
-      targetPort: 9104
-    - name: registry-supr
-      port: 9107
-      targetPort: 9107
-    - name: registry-avico
-      port: 9108
-      targetPort: 9108
-    - name: registry-cel
-      port: 9110
-      targetPort: 9110
-    - name: registry-pdf
-      port: 9111
-      targetPort: 9111
-    - name: registry-ivv
-      port: 9112
-      targetPort: 9112
 ---
 apiVersion: discovery.k8s.io/v1
 kind: EndpointSlice
@@ -120,39 +87,6 @@ ports:
     protocol: TCP
   - name: analytics-test
     port: 9202
-    protocol: TCP
-  - name: planka
-    port: 9825
-    protocol: TCP
-  - name: pkg
-    port: 9001
-    protocol: TCP
-  - name: registry
-    port: 9101
-    protocol: TCP
-  - name: registry-abc
-    port: 9102
-    protocol: TCP
-  - name: registry-board
-    port: 9103
-    protocol: TCP
-  - name: registry-cbc
-    port: 9104
-    protocol: TCP
-  - name: registry-supr
-    port: 9107
-    protocol: TCP
-  - name: registry-avico
-    port: 9108
-    protocol: TCP
-  - name: registry-cel
-    port: 9110
-    protocol: TCP
-  - name: registry-pdf
-    port: 9111
-    protocol: TCP
-  - name: registry-ivv
-    port: 9112
     protocol: TCP
 endpoints:
   - addresses:
@@ -219,18 +153,6 @@ spec:
       services:
         - name: gewiscontainer-lan
           port: 9202
-    - kind: Rule
-      match: Host(`planka.gewis.nl`)
-      middlewares:
-        - name: planka-headers
-      services:
-        - name: gewiscontainer-lan
-          port: 9825
-    - kind: Rule
-      match: Host(`pkg.gewis.nl`)
-      services:
-        - name: gewiscontainer-lan
-          port: 9001
     - kind: Rule
       match: Host(`test.gewis.nl`)
       services:
