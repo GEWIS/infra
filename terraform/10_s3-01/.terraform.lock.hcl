@@ -74,24 +74,24 @@ provider "registry.opentofu.org/hashicorp/null" {
 }
 
 provider "registry.opentofu.org/terra-farm/xenorchestra" {
-  version     = "0.40.0"
-  constraints = "~> 0.31"
+  version     = "0.42.0"
+  constraints = "~> 0.42"
   hashes = [
-    "h1:4ulGCeLR8pfoMdqFqitig+j6ZmiyrQxprbuKIJDLE44=",
-    "h1:AyO1csVwz7dA0Rjjx5ld9l590hLrypSNLkSgU0EMVrI=",
-    "h1:Fr5XuKrcHzySkfAywIL5JauEiO5mPxmqEsHelYpdy/o=",
-    "h1:G1Gy/X/lYZpv0mdF4jPDIZlKFde4WsotohWKoELg9s4=",
-    "h1:NTdPpO2qB73xhQdm/8VzNS33kF7NJ3SWuvve3HPMZyk=",
-    "h1:YH9xMlHqRHOxY4G633g83kpIf8/S4knkwk1N6F12XcE=",
-    "h1:YtzelpO7XAPOn5zi4LtGGXj0CboOAON+OTQ6P0f1ogM=",
-    "h1:lc2qi6LoFXz7TjqyN+nEif5s/J9tR2T58P18tIxObu4=",
-    "zh:24e34589ca0ee01bdac12bb9df84c95b21285a4e5c4d025c44e31f013413233e",
-    "zh:27ac436c31954f804ed69d9a20cb552bc62075d8c5aadf1aded3d740a4bc0288",
-    "zh:4b43dbf61fbf970f2caf725e5362320909890d1dcba1549f5a9913395a26692d",
-    "zh:5eea0a86147350b37f1c0fd609d7d48bd65e660a7de2bffad293cfd4121cf22d",
-    "zh:79289dd92f2cac795f1f2a2247156da5310bde9a91629757de2b83754e5e158f",
-    "zh:7b8157ac0dd66d83cc92f4246ea2461e61d37abeb02980fc27919e2a217f5507",
-    "zh:f1442f0d3059ccbc441a88189c8166a7ea932c1c1d273597096505ec9c87b209",
-    "zh:f1a9e85288d826850b6d945369e57d5d81bf65d92442f609943f05673b770c42",
+    "h1:LRVODDn0Kc2j7rh/UjWTNC5Kts/JtJOeLco+gLSaJWU=",
+    "h1:MhhuJ4eqQOWXoeNWQA2WeuUPFRBJp7EvISpItYIjoX4=",
+    "h1:argX2CFqXWg59EvocY84yDdS71ZGb+YNFD4g6XL/sXs=",
+    "h1:bYNZ9y3pxnUb55Zj9P1Qoyg+fAZ2Bw8BcRIv5Oqj8Ps=",
+    "h1:cx1o8z4+00wJpTXH7or4MgjMimO/F3M6Gx/6Op2mPic=",
+    "h1:oi53GZHU6z6NVj+8czPqdM8Vo3jlAXCkSbYbNPiCbWA=",
+    "h1:pz4epLfrkcRlyftggr9qqYlsD7VDHJ/+AWTz0YT/YSc=",
+    "h1:tQtiTnQm6naPfUlKHx9CDfufkqqhFIwWDWNNRMWCUg4=",
+    "zh:18ecd5b36ffc6f00ebdc699b419356417bd2a9eea51ca1d5b19538bd0a979be3",
+    "zh:346df30adabd0e69161d7a698b6b6e89a59c3630c80ae29efc3dca6c95660414",
+    "zh:7ecc0204ab9a6637931b4f51b7adcc6c228eee6372c8b87e6d4af81adca79fd7",
+    "zh:95f120f1fff5075194fb2d2caa2f1423934cf6484d5b7043acfd21ca3ec497c6",
+    "zh:9fb50975bf3ffb6a4fb5fba7f24d374f2060c857ddbf64989ec7d71866072ffc",
+    "zh:bd25dbcc858d586b540b762e0cb62ab0e95c9445a4a18e3a136172997eebeed7",
+    "zh:e0337e4937a2f8669df856be6d6e8ad2644d9d2d2d032194e45e6663e8a86efd",
+    "zh:e4b44fceef118a933d49fb4d351978ef1290358c029fd77692763b6c1e9cc310",
   ]
 }
