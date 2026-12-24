@@ -41,9 +41,6 @@ spec:
     - name: analytics-test
       port: 9202
       targetPort: 9202
-    - name: pkg
-      port: 9001
-      targetPort: 9001
 ---
 apiVersion: discovery.k8s.io/v1
 kind: EndpointSlice
@@ -90,9 +87,6 @@ ports:
     protocol: TCP
   - name: analytics-test
     port: 9202
-    protocol: TCP
-  - name: pkg
-    port: 9001
     protocol: TCP
 endpoints:
   - addresses:
@@ -159,11 +153,6 @@ spec:
       services:
         - name: gewiscontainer-lan
           port: 9202
-    - kind: Rule
-      match: Host(`pkg.gewis.nl`)
-      services:
-        - name: gewiscontainer-lan
-          port: 9001
     - kind: Rule
       match: Host(`test.gewis.nl`)
       services:
