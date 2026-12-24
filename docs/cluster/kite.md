@@ -107,9 +107,12 @@ config points `prometheusURL` at it.
 
 That proxy reads every tenant without authentication, so a
 `CiliumNetworkPolicy` admits only the Kite pod and it has no route outside the
-cluster. Inside Kite, raw PromQL is limited to `admin`, and pod graphs follow
-the pod permissions. The cluster-wide CPU and memory history on the overview
-is shown to every logged-in user, as aggregates only.
+cluster. The `kite` namespace policy leaves `kite-prometheus` out of its
+selector, so that CNP stays the only namespace rule for it; the cluster-wide
+admissions (Traefik, Alloy, nodes) apply on top, see [network
+policies](network-policies.md). Inside Kite, raw PromQL is limited to `admin`,
+and pod graphs follow the pod permissions. The cluster-wide CPU and memory
+history on the overview is shown to every logged-in user, as aggregates only.
 
 Kite's node graphs filter cAdvisor series on `node`, so Alloy adds that label
 to the kubelet and cAdvisor scrapes from the node name.

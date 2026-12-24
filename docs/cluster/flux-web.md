@@ -28,15 +28,17 @@ and the `flux` proxy client in `terraform/50_authentik-config/proxy.tf` register
 the provider with the `cbc` outpost. Like Hubble, any authentik user who can log
 in can open it.
 
-## Only Traefik may reach it
+## Who may reach it
 
 The `FluxInstance` sets `networkPolicy: true`, which isolates `flux-system` from
 other namespaces. The chart's NetworkPolicy would open `:9080` to every pod in
 the cluster, skipping authentik entirely, so it is disabled
-(`web.networkPolicy.create: false`). Instead the `CiliumNetworkPolicy`
-`flux-web-from-traefik`, in the same file, admits on `:9080` only pods labelled
-`app.kubernetes.io/name: traefik` in the `traefik` namespace. Matching on both
-keeps a pod that merely borrows the label elsewhere out.
+(`web.networkPolicy.create: false`). Traefik instead reaches `:9080` through the
+cluster-wide [`from-traefik`](network-policies.md) policy, which admits pods
+labelled `app.kubernetes.io/name: traefik` in the `traefik` namespace; matching
+on both keeps a pod that merely borrows the label elsewhere out. The nodes and
+Alloy are admitted to every pod everywhere too; see [network
+policies](network-policies.md).
 
 To look at it without Traefik:
 
