@@ -26,9 +26,6 @@ spec:
     - name: sharelatex
       port: 9195
       targetPort: 9195
-    - name: stirlingpdf
-      port: 9860
-      targetPort: 9860
     - name: supremum
       port: 9501
       targetPort: 9501
@@ -108,9 +105,6 @@ ports:
     protocol: TCP
   - name: sharelatex
     port: 9195
-    protocol: TCP
-  - name: stirlingpdf
-    port: 9860
     protocol: TCP
   - name: supremum
     port: 9501
@@ -198,11 +192,6 @@ spec:
       services:
         - name: gewiscontainer-lan
           port: 9195
-    - kind: Rule
-      match: Host(`pdf.gewis.nl`)
-      services:
-        - name: gewiscontainer-lan
-          port: 9860
     - kind: Rule
       match: Host(`supremum.gewis.nl`) || Host(`inf.gewis.nl`)
       services:

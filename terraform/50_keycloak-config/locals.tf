@@ -63,6 +63,10 @@ locals {
   ]
 
   forward_auth_clients = {
+    bentopdf-prod = {
+      namespace     = "bentopdf-prod"
+      redirect_uris = ["https://pdf.gewis.nl/oidc/callback"]
+    }
     clio-prod = {
       namespace     = "clio-prod"
       redirect_uris = ["https://clio.gewis.nl/oidc/callback"]
