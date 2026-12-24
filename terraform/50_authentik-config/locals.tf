@@ -1,43 +1,54 @@
 locals {
-  kubeconfig_path = coalesce(var.kubeconfig_path, "${path.module}/../../.kube/config")
+  access_prefix = "access-"
 
-  openbao_login_group = "CBC - Application Hosting Team (ADM)"
+  reserved_group_names = ["terraform", "authentik Admins"]
 
-  gehack_hosts = ["loom", "imaged", "grafana"]
-  gehack_group = "Organ - GEHACK"
+  radix_username_pattern = "^m[0-9]+$"
 
-  proxy_clients = merge(
-    {
-      hubble = {
-        display_name  = "Hubble"
-        external_host = "https://hubble.gewis.nl"
-      }
-      flux = {
-        display_name  = "Flux"
-        external_host = "https://flux.gewis.nl"
-      }
-      longhorn = {
-        display_name  = "Longhorn"
-        external_host = "https://longhorn.gewis.nl"
-      }
-    },
-    {
-      for host in local.gehack_hosts : "gehack-${host}" => {
-        display_name          = "GEHACK ${host}"
-        external_host         = "https://${host}.gehack.nl"
-        access_token_validity = "hours=12"
-      }
-    },
-  )
+  authentik_host = regex("^https?://([^/:]+)", var.authentik_url)[0]
 
-  proxy_access_groups = merge(
-    {
-      longhorn = [
-        "CBC - Application Hosting Team (ADM)",
-        "CBC - Backup Team",
-        "CBC - Filehosting and backup (ADM)",
-      ]
-    },
-    { for host in local.gehack_hosts : "gehack-${host}" => [local.gehack_group] },
-  )
+  app_files = {
+    for file in fileset("${path.module}/apps", "*/*.yaml") :
+    "${dirname(file)}-${trimsuffix(basename(file), ".yaml")}" => {
+      file = file
+      raw  = yamldecode(file("${path.module}/apps/${file}"))
+    }
+  }
+
+  apps = {
+    for slug, app_file in local.app_files : slug => {
+      file                  = app_file.file
+      name                  = app_file.raw.name
+      type                  = app_file.raw.type
+      url                   = app_file.raw.url
+      launch_url            = try(app_file.raw.launch_url, app_file.raw.url)
+      redirect_uris         = tolist(try(app_file.raw.redirect_uris, []))
+      namespace             = try(app_file.raw.namespace, null)
+      access_token_validity = try(app_file.raw.access_token_validity, null)
+      access                = tomap({ for grant, members in try(app_file.raw.access, {}) : grant => tolist(members) })
+    }
+  }
+
+  oidc_apps  = { for slug, app in local.apps : slug => app if app.type == "oidc" }
+  proxy_apps = { for slug, app in local.apps : slug => app if app.type == "proxy" }
+
+  access_groups = merge([
+    for slug, app in local.apps : {
+      for grant, members in app.access : "${local.access_prefix}${slug}-${grant}" => {
+        app     = slug
+        grant   = grant
+        members = members
+      }
+    }
+  ]...)
+
+  access_members = toset(flatten([for group in values(local.access_groups) : group.members]))
+
+  radix_members = setsubtract(local.access_members, keys(local.admin_groups))
+
+  access_parents = {
+    for member in setunion(keys(local.admin_groups), local.radix_members) : member => [
+      for name, group in local.access_groups : name if contains(group.members, member)
+    ]
+  }
 }

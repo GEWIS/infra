@@ -24,7 +24,7 @@ The UI has no login of its own in anonymous mode, so it sits behind the authenti
 proxy outpost exactly like [Hubble](../observability/hubble.md):
 `flux/50_apps/flux-web/ingressroute.yaml` holds the route and its `forwardAuth`
 Middleware (see [Ingress](traefik.md#authentication-is-forwardauth-to-the-authentik-outpost)),
-and the `flux` proxy client in `terraform/50_authentik-config/proxy.tf` registers
+and `terraform/50_authentik-config/apps/cbc/flux.yaml` registers
 the provider with the `cbc` outpost. Like Hubble, any authentik user who can log
 in can open it.
 

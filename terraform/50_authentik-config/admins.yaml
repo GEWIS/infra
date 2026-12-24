@@ -1,0 +1,3 @@
+source: BODY_CBC
+groups: cbcadmin
+roles: [viewer]

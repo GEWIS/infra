@@ -1,0 +1,5 @@
+name: Longhorn
+type: proxy
+url: https://longhorn.gewis.nl
+access:
+  admin: [cbcadmin-infra]

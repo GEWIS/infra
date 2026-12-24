@@ -164,7 +164,7 @@ is a name in the default [certificate](certificates.md).
 The HelmRelease loads `traefik-oidc-auth` `v0.18.0` from the plugin catalog.
 Apps that log in through Keycloak use it in a Middleware, with their own
 client and an `oidc-secret` per namespace, see
-[Forward auth](../keycloak/forward-auth.md). Traefik downloads plugins at
+[OIDC clients](../auth/index.md#oidc-clients). Traefik downloads plugins at
 startup, so a version change restarts every pod in the DaemonSet.
 
 ## Authentication is ForwardAuth to the authentik outpost

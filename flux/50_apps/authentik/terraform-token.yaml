@@ -1,0 +1,66 @@
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata:
+  name: authentik-terraform
+  namespace: authentik
+spec:
+  length: 64
+  digits: 16
+  symbols: 0
+  noUpper: false
+  allowRepeat: true
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: authentik-terraform
+  namespace: authentik
+spec:
+  refreshPolicy: CreatedOnce
+  target:
+    name: authentik-terraform
+    template:
+      data:
+        AUTHENTIK_TERRAFORM_TOKEN: "{{ .password }}"
+        terraform.yaml: |
+          version: 1
+          metadata:
+            name: GEWIS OpenTofu service account
+          entries:
+            - model: authentik_core.group
+              state: present
+              id: terraform-group
+              identifiers:
+                name: terraform
+              attrs:
+                is_superuser: true
+            - model: authentik_core.user
+              state: present
+              id: terraform-user
+              identifiers:
+                username: terraform
+              attrs:
+                name: OpenTofu
+                type: service_account
+                path: goauthentik.io/service-accounts
+                groups:
+                  - !KeyOf terraform-group
+            - model: authentik_core.token
+              state: present
+              identifiers:
+                identifier: terraform
+              attrs:
+                intent: api
+                expiring: false
+                user: !KeyOf terraform-user
+                key: "{{ .password }}"
+            - model: authentik_core.token
+              state: absent
+              identifiers:
+                identifier: authentik-bootstrap-token
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: Password
+          name: authentik-terraform

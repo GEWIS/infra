@@ -33,7 +33,7 @@ terraform/30_flux/                stage marker: Flux reconciles flux/
 terraform/40_openbao-config/      OpenTofu root: OpenBao mounts and secrets
 terraform/40_databases/           OpenTofu root: Postgres roles, MariaDB users + their credentials in OpenBao
 terraform/40_seaweedfs-buckets/   OpenTofu root: SeaweedFS buckets + their credentials in OpenBao
-terraform/50_authentik-config/    OpenTofu root: authentik's AD source, providers and applications
+terraform/50_authentik-config/    OpenTofu root: authentik's admin accounts, groups, providers and applications
 terraform/50_ssh-certificates/    OpenTofu root: OpenBao SSH CA, signing role and policy
 terraform/50_niks3-signing/       OpenTofu root: OpenBao transit key that signs cache.gewis.nl
 terraform/60_grafana-config/      OpenTofu root: Grafana organizations and datasources
@@ -155,11 +155,11 @@ the docs build and always runs. The individual checks:
 ## Secrets
 
 One sops file per host in `secrets/`, plus admin-only files for the state
-passphrase, the Talos PKI, the sealing key and authentik. Recipients are
+passphrase, the Talos PKI, the sealing key and keycloak. Recipients are
 declared in `nix/recipients.nix`; `.sops.yaml` is generated from it with
 `nix run .#sops-config`, and `nix flake check` fails if the two drift. The
 `adminOnly` list there names the files readable only by admins (`tofu`,
-`talos`, `sealed-secrets`, `authentik`, `keycloak`); each host file is readable
+`talos`, `sealed-secrets`, `keycloak`); each host file is readable
 by that host's age key and by the admins unless the host sets
 `adminReadable = false`.
 
