@@ -27,52 +27,59 @@ resource "authentik_group" "access" {
   lifecycle {
     precondition {
       condition     = can(regex("^[a-z0-9]+(-[a-z0-9]+)*$", each.value.grant))
-      error_message = "apps/${each.value.app}.yaml: grant ${each.value.grant} must be [<scope>-]<level> in lowercase, see docs/auth/groups.md."
+      error_message = "apps/${local.apps[each.value.app].file}: grant ${each.value.grant} must be [<scope>-]<level> in lowercase, see docs/auth/groups.md."
     }
     precondition {
-      condition     = alltrue([for member in each.value.members : contains(local.admin_teams, member) || startswith(member, local.organ_prefix)])
-      error_message = "apps/${each.value.app}.yaml: members of ${each.key} must be ${local.organ_prefix}* groups or teams from admins.yaml."
+      condition     = alltrue([for member in each.value.members : !startswith(member, local.access_prefix) && !contains(local.reserved_group_names, member)])
+      error_message = "apps/${local.apps[each.value.app].file}: members of ${each.key} must be radix groups or ${local.admins.groups}[-*] groups from admins.yaml, not access groups or ${join(", ", local.reserved_group_names)}."
+    }
+    precondition {
+      condition     = length(local.access_groups) == length(flatten([for app in values(local.apps) : keys(app.access)]))
+      error_message = "Two apps produce the same access group name from their slug and grant; rename a grant or an app."
     }
   }
 }
 
-resource "authentik_group" "admin" {
-  for_each = local.admin_groups
+data "authentik_groups" "all" {
+  include_users = false
+}
 
-  name    = each.key
-  roles   = each.key == local.admin_group ? [authentik_rbac_role.viewer.id] : []
-  parents = [for name in local.access_parents[each.key] : authentik_group.access[name].id]
+locals {
+  existing_access_group_ids = toset([
+    for group in data.authentik_groups.all.groups : group.pk if startswith(group.name, local.access_prefix)
+  ])
 
-  lifecycle {
-    precondition {
-      condition     = each.key == local.admin_group || startswith(each.key, "${local.admin_group}-")
-      error_message = "admins.yaml: team ${each.key} must be named ${local.admin_group}-<team>."
+  existing_radix_groups = {
+    for group in data.authentik_groups.all.groups : group.name => group
+    if !startswith(group.name, local.access_prefix)
+    && !contains(local.reserved_group_names, group.name)
+    && group.name != local.admins.groups
+    && !startswith(group.name, local.admin_subgroup_prefix)
+  }
+
+  radix_parent_links = {
+    for name, group in local.existing_radix_groups : name => {
+      pk      = group.pk
+      parents = sort([for access in lookup(local.access_parents, name, []) : authentik_group.access[access].id])
     }
+    if contains(local.radix_members, name) || length(setintersection(group.parents, local.existing_access_group_ids)) > 0
   }
 }
 
-resource "authentik_group" "organ" {
-  for_each = local.organ_groups
+resource "restful_operation" "radix_parents" {
+  for_each = local.radix_parent_links
 
-  name    = each.key
-  parents = [for name in local.access_parents[each.key] : authentik_group.access[name].id]
-
-  lifecycle {
-    ignore_changes = [attributes, users]
+  path   = "/api/v3/core/groups/${each.value.pk}/"
+  method = "PATCH"
+  body = {
+    parents = each.value.parents
   }
 }
 
-resource "authentik_user" "admin" {
-  for_each = local.admin_accounts
-
-  username = each.key
-  name     = each.key
-  groups   = [for group in concat([local.admin_group], each.value) : authentik_group.admin[group].id]
+removed {
+  from = authentik_group.organ
 
   lifecycle {
-    precondition {
-      condition     = can(regex("^a[0-9]+$", each.key))
-      error_message = "admins.yaml: account ${each.key} must be named a<member number>."
-    }
+    destroy = false
   }
 }

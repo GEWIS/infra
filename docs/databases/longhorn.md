@@ -26,5 +26,5 @@ from the bucket, whichever cluster made it.
 `flux/50_apps/longhorn/ingressroute.yaml` publishes `longhorn-frontend` behind the
 authentik proxy outpost, like [Hubble](../observability/hubble.md). The UI can
 delete volumes and backups, so unlike Hubble it only admits members of the
-access group `access-longhorn-admin` — see
+access group `access-cbc-longhorn-admin` — see
 [Applications](../auth/applications.md#one-file-per-application).

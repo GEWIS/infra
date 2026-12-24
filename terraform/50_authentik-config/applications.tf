@@ -16,15 +16,15 @@ resource "authentik_application" "app" {
   lifecycle {
     precondition {
       condition     = can(regex("^[a-z0-9]+(-[a-z0-9]+)*$", each.key))
-      error_message = "apps/${each.key}.yaml: the file name is the slug and must be lowercase words joined by dashes."
+      error_message = "apps/${each.value.file}: the directory and file name form the slug ${each.key}, which must be lowercase words joined by dashes."
     }
     precondition {
       condition     = contains(["oidc", "proxy"], each.value.type)
-      error_message = "apps/${each.key}.yaml: type must be oidc or proxy."
+      error_message = "apps/${each.value.file}: type must be oidc or proxy."
     }
     precondition {
       condition     = each.value.type != "oidc" || length(each.value.redirect_uris) > 0
-      error_message = "apps/${each.key}.yaml: an oidc app needs redirect_uris."
+      error_message = "apps/${each.value.file}: an oidc app needs redirect_uris."
     }
   }
 }

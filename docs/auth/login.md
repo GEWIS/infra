@@ -1,8 +1,15 @@
 # Logging in
 
 `terraform/50_authentik-config/flows.tf` declares the brand for `sso.gewis.nl`
-and the two flows it uses. Nothing in them depends on authentik's default
+and the three flows it uses. Nothing in them depends on authentik's default
 flows except the user settings page.
+
+## Users are found by username only
+
+Linked accounts share their owner's email address, so a lookup by address could
+land on either account. Every identification stage is an entry in
+`identification_stages`, and a precondition on that one resource fails the plan
+when `user_fields` includes `email`.
 
 ## The login flow
 
@@ -12,19 +19,26 @@ user without a second factor sets one up there and then: the flow does not
 let anyone in on a password alone. The password stage checks authentik's own
 passwords and app passwords; there is no directory behind it.
 
-## a-accounts set their password through a recovery link
+## Setting a password
 
-Terraform creates a-accounts without a password. `akadmin` issues a recovery
-link for the account from the admin interface, and the account's owner opens
-it: `gewis-recovery` asks for a new password of at least 12 characters that is
-not easy to guess, stores it, asks for the second factor (setting one up if
-there is none) and logs in. A lost password or device goes the same way, and a
-recovery link never skips an existing second factor.
+Linked accounts start without a password. Their invitation email links to
+`gewis-recovery`, the brand's recovery flow: it asks for the second factor
+first (setting one up if there is none), then for a new password of at least
+12 characters that is not easy to guess, stores it and logs in.
 
-## Break-glass is `akadmin`
+**Forgot password?** on the login page opens `gewis-forgot-password`: it asks
+for the username, mails a link to that account's address, and continues with
+the same second factor, new password and login. An unknown username sends
+nothing. Both flows ask for the second factor before the password is written,
+so whoever controls the mailbox still cannot change the password of an account
+that has one.
 
-`akadmin` is the only superuser and the only account that writes outside
-OpenTofu. Its password and API token are the bootstrap values in the
-`authentik-auth` SealedSecret, so anyone who can read that Secret in the
-`authentik` namespace holds full control of authentik. a-accounts get the
-read-only `viewer` role through `cbcadmin`.
+## Emergency access
+
+Nobody holds a standing superuser credential. With cluster-admin,
+
+```sh
+kubectl -n authentik exec deploy/authentik-worker -- ak create_recovery_key 1 akadmin
+```
+
+prints a one-time link, valid for a minute, that logs in as `akadmin`.

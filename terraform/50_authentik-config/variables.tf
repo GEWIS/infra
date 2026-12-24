@@ -5,13 +5,19 @@ variable "state_passphrase" {
 }
 
 variable "authentik_url" {
-  description = "authentik base URL. It is part of every OIDC issuer authentik hands out."
+  description = "authentik base URL. It is part of every OIDC issuer authentik hands out, names the brand, and is where the API is called."
   type        = string
   default     = "https://sso.gewis.nl"
 }
 
-variable "kubeconfig_path" {
-  description = "Kubeconfig used to read the authentik API token from the cluster. Defaults to the repository's .kube/config: the NetBird proxy kubeconfig, or a mint-creds break-glass certificate while one is valid."
+variable "authentik_token" {
+  description = "API token of the authentik service account terraform, from the authentik-terraform Secret. Exported by .envrc."
+  type        = string
+  sensitive   = true
+}
+
+variable "bao_address" {
+  description = "OpenBao API address. Defaults to the url of apps/cbc/openbao.yaml."
   type        = string
   default     = null
 }
@@ -27,4 +33,3 @@ variable "bao_jwt" {
   type        = string
   sensitive   = true
 }
-

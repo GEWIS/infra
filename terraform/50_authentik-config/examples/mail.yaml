@@ -1,8 +1,8 @@
-# For illustration only: OpenTofu loads apps/*.yaml, never this directory.
+# For illustration only: OpenTofu loads apps/*/*.yaml, never this directory.
 # Shows how mailcow could be described, with shared-mailbox permissions as
 # access groups and mailcow's own "log in with GEWIS" button as the oidc app.
 #
-# Pitfalls before this moves to apps/:
+# Pitfalls before this moves to apps/cbc/:
 # - `gate` and grant `attributes` do not exist in the config root; the plan
 #   fails on this file until they do.
 # - mailcow-ldap-sync reads AD-only data: memberFlattened, mailPerm* on the
@@ -16,7 +16,7 @@
 # - IMAP and SMTP clients cannot log in with OIDC; they need app passwords or
 #   a directory password.
 # - Levels are single words (roinbox, not ro-inbox) so a grant never reads as
-#   a different scope; the mailboxes, organ groups and redirect URI are
+#   a different scope; the mailboxes, radix groups and redirect URI are
 #   placeholders.
 name: Mail
 type: oidc
@@ -26,19 +26,19 @@ redirect_uris:
 gate: false
 access:
   cbc-rw:
-    members: [organ-cbc]
+    members: [BODY_CBC]
     attributes: {mailbox: cbc@gewis.nl, permission: rw}
   cbc-sob:
     members: [cbcadmin-chair]
     attributes: {mailbox: cbc@gewis.nl, permission: sob}
   abc-rw:
-    members: [organ-abc]
+    members: [BODY_ABC]
     attributes: {mailbox: abc@gewis.nl, permission: rw}
   abc-roinbox:
-    members: [organ-abc-feuten]
+    members: [BODY_ABC_FEUTEN]
     attributes: {mailbox: abc@gewis.nl, permission: ro-inbox}
   abc-rosent:
-    members: [organ-abc-feuten]
+    members: [BODY_ABC_FEUTEN]
     attributes: {mailbox: abc@gewis.nl, permission: ro-sent}
   bcc-self:
     members: [cbcadmin-mail]

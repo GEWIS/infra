@@ -4,11 +4,11 @@ terraform {
   required_providers {
     authentik = {
       source  = "goauthentik/authentik"
-      version = "~> 2026.5"
+      version = "~> 2026.5.2"
     }
-    kubernetes = {
-      source  = "hashicorp/kubernetes"
-      version = "~> 3.2"
+    restful = {
+      source  = "magodo/restful"
+      version = "~> 0.26"
     }
     vault = {
       source  = "hashicorp/vault"
@@ -21,24 +21,25 @@ terraform {
   }
 }
 
-provider "kubernetes" {
-  config_path = local.kubeconfig_path
+provider "authentik" {
+  url   = var.authentik_url
+  token = var.authentik_token
 }
 
-data "kubernetes_secret_v1" "authentik_auth" {
-  metadata {
-    name      = "authentik-auth"
-    namespace = "authentik"
+provider "restful" {
+  base_url = var.authentik_url
+
+  security = {
+    http = {
+      token = {
+        token = var.authentik_token
+      }
+    }
   }
 }
 
-provider "authentik" {
-  url   = var.authentik_url
-  token = data.kubernetes_secret_v1.authentik_auth.data["AUTHENTIK_BOOTSTRAP_TOKEN"]
-}
-
 provider "vault" {
-  address = local.apps.openbao.url
+  address = coalesce(var.bao_address, local.apps[local.openbao_app].url)
 
   auth_login {
     path = "auth/kubernetes/login"

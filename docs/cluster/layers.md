@@ -1,8 +1,8 @@
 # Layers exist to order secrets and readiness, nothing else
 
 ```
-sealed-secrets ─→ controllers ─→ config ─┬─→ services ─→ apps ─→ external-apps ─→ access
-                                └→ openbao ┘
+sealed-secrets ─→ controllers ─→ config ─┬─→ services ─→ apps ─┬─→ external-apps ─→ access
+                                └→ openbao ┘                 └─→ tofu
 ```
 
 The two-digit prefix on each directory mirrors the graph: lower reconciles first,

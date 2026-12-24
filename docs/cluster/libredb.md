@@ -8,7 +8,7 @@ chart `libredb-studio` at `https://libredb.org/libredb-studio/`.
 ## Login
 
 Login goes through Keycloak with the `libredb` client from `oidc_clients` in
-`terraform/50_keycloak-config/locals.tf` (see [Keycloak](../keycloak/index.md#oidc-clients)).
+`terraform/50_keycloak-config/locals.tf` (see [Keycloak](../auth/index.md#oidc-clients)).
 The `ExternalSecret` `libredb-oidc` copies its `client_id` and `client_secret`
 from OpenBao `keycloak/libredb/libredb` into the keys the chart reads. Studio
 sends users straight to Keycloak; it has no local accounts.

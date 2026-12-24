@@ -39,11 +39,11 @@ TO SEND EMAILS TO cbc@gewis.nl.
   literal interface name.
 - Permissions in authentik are granted only to access groups
   (`access-<app>[-<scope>]-<level>`), declared as `access` entries in
-  `terraform/50_authentik-config/apps/<app>.yaml`. Never bind an application,
-  policy, claim or app role mapping to an `organ-*` or `cbcadmin*` group or to
-  a user; give a team access by listing its group as a member of the access
-  group. A new authentik application is a new file under `apps/`, not new
-  resources. The convention is in [docs/auth/groups.md](docs/auth/groups.md).
+  `terraform/50_authentik-config/apps/<group>/<app>.yaml`. Never bind an
+  application, policy, claim or app role mapping to a radix or admin group
+  (such as `cbcadmin*`) or to a user; give a team access by listing its group as
+  a member of the access group. A new authentik application is a new file under
+  `apps/<group>/`, not new resources. The convention is in [docs/auth/groups.md](docs/auth/groups.md).
 
 ## One source of truth, enforced by code
 

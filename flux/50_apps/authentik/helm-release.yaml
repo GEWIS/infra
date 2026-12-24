@@ -46,12 +46,18 @@ spec:
             name: authentik-db
         - secretRef:
             name: authentik-auth
+        - secretRef:
+            name: authentik-email
       volumes:
         - name: media
           emptyDir: {}
       volumeMounts:
         - name: media
           mountPath: /media
+
+    blueprints:
+      secrets:
+        - authentik-terraform
 
     server:
       replicas: 1

@@ -108,6 +108,8 @@ nav:
       - Logging in: auth/login.md
       - Applications: auth/applications.md
       - Groups: auth/groups.md
+      - Admin accounts: auth/admins.md
+      - Radix: auth/radix.md
   - Container registry:
       - Overview: registry/index.md
       - Two names: registry/exposure.md

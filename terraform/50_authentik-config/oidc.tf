@@ -25,7 +25,7 @@ resource "authentik_property_mapping_provider_scope" "entitlements" {
   name        = "${each.key}: entitlements"
   scope_name  = "entitlements"
   description = "Access to ${each.value.name}"
-  expression  = "return {\"entitlements\": [group.name for group in request.user.all_groups() if group.name.startswith(${jsonencode("${local.access_prefix}${each.key}-")})]}"
+  expression  = "return {\"entitlements\": [group.name for group in request.user.all_groups() if group.name in ${jsonencode([for name, group in local.access_groups : name if group.app == each.key])}]}"
 }
 
 resource "random_password" "oidc_client_secret" {

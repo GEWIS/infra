@@ -1,7 +1,7 @@
-# For illustration only: OpenTofu loads apps/*.yaml, never this directory.
+# For illustration only: OpenTofu loads apps/*/*.yaml, never this directory.
 # Shows how Grafana could be described once it logs in through authentik.
 #
-# Pitfalls before this moves to apps/:
+# Pitfalls before this moves to apps/cbc/:
 # - The file takes effect on the next apply: the client and access groups
 #   exist in authentik even while Grafana still logs in through Keycloak.
 # - The tenants repeat the tenant list of terraform/60_grafana-config; that
@@ -11,9 +11,8 @@
 #   claim, and maps access-grafana-<tenant>-<level> to <TENANT>:<Level>.
 # - The members are placeholders. Who holds the GRAFANA-* client roles today
 #   lives in Keycloak and AD and has to be exported first.
-# - organ-* groups only exist once radix pushes them over SCIM. An apply that
-#   changes their mapping writes their members back as read during the plan,
-#   so a SCIM change in between is undone until radix pushes the group again.
+# - Radix groups only exist once radix pushes them over SCIM; until then the
+#   access groups that name them link nothing.
 name: Grafana
 type: oidc
 url: https://grafana.gewis.nl
@@ -21,17 +20,17 @@ redirect_uris:
   - https://grafana.gewis.nl/login/generic_oauth
 namespace: observability
 access:
-  cbc-viewer: [organ-cbc]
+  cbc-viewer: [BODY_CBC]
   cbc-editor: [cbcadmin-infra]
-  abc-crm-viewer: [organ-abc]
-  abc-crm-editor: [organ-abc-crm]
-  abc-db-viewer: [organ-abc]
-  abc-db-editor: [organ-abc-db]
-  abc-eou-viewer: [organ-abc]
-  abc-eou-editor: [organ-abc-eou]
-  abc-nc-viewer: [organ-abc]
-  abc-nc-editor: [organ-abc-nc]
-  abc-pos-viewer: [organ-abc]
-  abc-pos-editor: [organ-abc-pos]
-  abc-web-viewer: [organ-abc]
-  abc-web-editor: [organ-abc-web]
+  abc-crm-viewer: [BODY_ABC]
+  abc-crm-editor: [BODY_ABC_CRM]
+  abc-db-viewer: [BODY_ABC]
+  abc-db-editor: [BODY_ABC_DB]
+  abc-eou-viewer: [BODY_ABC]
+  abc-eou-editor: [BODY_ABC_EOU]
+  abc-nc-viewer: [BODY_ABC]
+  abc-nc-editor: [BODY_ABC_NC]
+  abc-pos-viewer: [BODY_ABC]
+  abc-pos-editor: [BODY_ABC_POS]
+  abc-web-viewer: [BODY_ABC]
+  abc-web-editor: [BODY_ABC_WEB]
