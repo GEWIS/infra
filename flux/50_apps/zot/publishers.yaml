@@ -68,6 +68,10 @@ data:
           - sudosos/backend
           - sudosos/dashboard
           - sudosos/point-of-sale
+          - sudosos/wallet
+          - sudosos/backoffice
+          - sudosos/pos
+          - sudosos/docs
       - repository: gewis/sudosos
         workflow: frontend-docker.yml
         paths:
