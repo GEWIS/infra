@@ -82,6 +82,7 @@ data:
         paths:
           - sudosos/wallet
           - sudosos/pos
+          - sudosos/backoffice
       - repository: gewis/sudosos
         workflow: backend-docker.yml
         paths:
